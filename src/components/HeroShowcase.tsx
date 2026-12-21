@@ -71,16 +71,16 @@ function WatercolorPhone({ variant }: PhoneProps) {
       venue: 'Taman Botani, Bandung',
     },
     garden: {
-      art: '/images/hero/floral-garden.webp',
-      alt: 'Undangan watercolor taman bunga dan peony yang sudah terbuka, Clara & Daniel',
-      pos: 'center top',
+      art: '/images/hero-floral-garden.webp',
+      alt: 'Ilustrasi watercolor gazebo taman dikelilingi peony dan dedaunan sage',
+      pos: 'center center',
       glow: 'radial-gradient(60% 55% at 50% 40%, rgba(196,205,170,0.36), rgba(244,236,225,0) 75%)',
       venue: 'Bloomshire Garden, Bandung',
     },
     castle: {
-      art: '/images/hero/fairytale-castle.webp',
-      alt: 'Undangan watercolor istana fairytale blush yang sudah terbuka, Clara & Daniel',
-      pos: 'center top',
+      art: '/images/hero-fairytale-castle.webp',
+      alt: 'Ilustrasi watercolor istana fairytale di antara awan dengan peony blush',
+      pos: 'center center',
       glow: 'radial-gradient(60% 55% at 50% 40%, rgba(226,181,190,0.40), rgba(244,236,225,0) 75%)',
       venue: 'Rosewood Castle Garden, Jakarta',
     },
@@ -116,26 +116,42 @@ function WatercolorPhone({ variant }: PhoneProps) {
               loading="eager"
               decoding="async"
             />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FBF7F0]/50 to-transparent" />
+            {isSwans && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FBF7F0]/50 to-transparent" />
+            )}
 
-            {/* Screenshot artwork already shows the opened invite; veil it softly while closed */}
+            {/* New art: soft ivory halo behind the cover text only (no blur, art stays crisp) */}
             {!isSwans && (
               <div
-                className={`pointer-events-none absolute inset-0 z-[5] bg-[#FBF7F0]/30 backdrop-blur-[1.5px] transition-opacity duration-700 ${
-                  opened ? 'opacity-0' : 'opacity-100'
-                }`}
+                className={`pointer-events-none absolute inset-x-0 z-[5] transition-opacity duration-700 ${
+                  variant === 'castle' ? 'top-0 h-[52%]' : 'top-[24%] h-[56%]'
+                } ${opened ? 'opacity-0' : 'opacity-100'}`}
+                style={{
+                  background:
+                    variant === 'castle'
+                      ? 'radial-gradient(70% 60% at 50% 42%, rgba(253,249,242,0.72) 0%, rgba(253,249,242,0.45) 55%, rgba(253,249,242,0) 100%)'
+                      : 'radial-gradient(72% 58% at 50% 52%, rgba(253,249,242,0.78) 0%, rgba(253,249,242,0.5) 55%, rgba(253,249,242,0) 100%)',
+                }}
               />
             )}
 
             {/* Closed state: scrim + cover content */}
             <div
-              className={`absolute inset-x-0 bottom-0 z-10 transition-all duration-700 ease-out ${
+              className={`absolute z-10 transition-all duration-700 ease-out ${
+                isSwans
+                  ? 'inset-x-0 bottom-0'
+                  : variant === 'castle'
+                    ? 'inset-x-0 top-[9%]'
+                    : 'inset-x-0 top-[33%]'
+              } ${
                 opened ? 'pointer-events-none translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
               }`}
             >
               <div
-                className={`bg-gradient-to-b from-[#FBF7F0]/0 via-[#FBF7F0]/90 to-[#FBF7F0] px-5 pb-7 text-center ${
-                  isSwans ? 'pt-24' : 'pt-28'
+                className={`px-5 text-center ${
+                  isSwans
+                    ? 'bg-gradient-to-b from-[#FBF7F0]/0 via-[#FBF7F0]/90 to-[#FBF7F0] pt-24 pb-7'
+                    : 'pt-2 pb-2'
                 }`}
               >
                 {isSwans ? (
@@ -154,23 +170,19 @@ function WatercolorPhone({ variant }: PhoneProps) {
                     </p>
                   </>
                 ) : (
-                  <>
-                    <p className="text-[10px] tracking-[0.32em] text-[#7A6552]">THE WEDDING OF</p>
-                    <h3 className="mt-1.5 font-serif text-[34px] leading-none font-medium text-[#3D2A1D]">
-                      Clara <em className="px-0.5 font-normal text-[#9A7B4F]">&amp;</em> Daniel
+                  <div style={{ textShadow: '0 1px 0 rgba(255,253,248,0.9), 0 0 10px rgba(253,249,242,0.85)' }}>
+                    <p className="text-[10px] font-semibold tracking-[0.32em] text-[#4A3321]">THE WEDDING OF</p>
+                    <h3 className="mt-1.5 font-serif text-[36px] leading-none font-medium text-[#33231A]">
+                      Clara <em className="px-0.5 font-normal text-[#8A6A3E]">&amp;</em> Daniel
                     </h3>
-                    <p className="mt-2 text-[9.5px] font-medium tracking-[0.22em] text-[#7A6552]">
-                      SABTU · 12 . 06 . 2027
-                    </p>
                     <Ornament />
-                    <p className="mt-2.5 font-serif text-[15px] leading-snug text-[#5E4531] italic">
-                      Dengan cinta dan doa,
-                      <br />
-                      kami mengundang Anda untuk
-                      <br />
-                      menjadi bagian dari cerita kami.
-                    </p>
-                  </>
+                    <div className="mx-auto mt-3 inline-block rounded-xl border border-[#C5A472]/70 bg-[#FFFDF8]/75 px-4 py-1.5 shadow-[0_4px_14px_-8px_rgba(61,42,29,0.35)]">
+                      <p className="text-[8.5px] font-semibold tracking-[0.28em] text-[#8A6A3E]" style={{ textShadow: 'none' }}>KEPADA YTH.</p>
+                      <p className="font-serif text-[18px] leading-tight font-semibold text-[#33231A]" style={{ textShadow: 'none' }}>
+                        Bapak &amp; Ibu Wijaya
+                      </p>
+                    </div>
+                  </div>
                 )}
 
                 {isSwans && <Ornament />}
