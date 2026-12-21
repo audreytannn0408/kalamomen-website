@@ -422,3 +422,8 @@ export function buildOrderMessage(draft: OrderDraft) {
 export const INSTAGRAM_URL = "https://www.instagram.com/kalamomen.invites/";
 export const THREADS_URL = "https://www.threads.net/@kalamomen.invites";
 export const HANDLE = "@kalamomen.invites";
+export const WHATSAPP_NUMBER = "6287882672277";
+export const WHATSAPP_URL = "https://wa.me/" + WHATSAPP_NUMBER;
+export function whatsappLink(text?: string) {
+  return text ? WHATSAPP_URL + "?text=" + encodeURIComponent(text) : WHATSAPP_URL;
+}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HANDLE, INSTAGRAM_URL, THREADS_URL } from "@/data/site";
+import { HANDLE, INSTAGRAM_URL, THREADS_URL, whatsappLink } from "@/data/site";
 import { Sprig } from "@/components/garden";
 
 export function Footer() {
@@ -36,6 +36,14 @@ export function Footer() {
               </a>
               <a href={THREADS_URL} target="_blank" rel="noreferrer" className="btn-secondary min-h-10 px-4 text-xs">
                 Threads
+              </a>
+              <a
+                href={whatsappLink("Halo Kala Invites, aku mau tanya soal undangan digitalnya ya!")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary min-h-10 px-4 text-xs"
+              >
+                WhatsApp
               </a>
             </div>
           </div>

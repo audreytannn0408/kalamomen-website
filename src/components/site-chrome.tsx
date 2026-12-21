@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { HashScroller } from "@/components/hash-scroller";
 import { Navbar } from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-context";
+import { FloatingWhatsApp } from "@/components/whatsapp";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
@@ -27,6 +28,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <FloatingWhatsApp />
       </ThemeProvider>
     </>
   );

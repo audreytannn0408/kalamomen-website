@@ -22,6 +22,7 @@ import {
 } from "@/data/site";
 import { useTheme } from "@/components/theme-context";
 import { GardenBand } from "@/components/garden";
+import { WhatsAppIcon, whatsappLink } from "@/components/whatsapp";
 
 export function OrderSection() {
   const params = useSearchParams();
@@ -121,7 +122,7 @@ export function OrderSection() {
             <a className="font-semibold text-rose underline-offset-2 hover:underline" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
               @kalamomen.invites
             </a>
-            .
+            , atau kirim langsung lewat WhatsApp.
           </p>
 
           <fieldset className="mt-6">
@@ -294,6 +295,17 @@ export function OrderSection() {
             <button type="submit" className="btn-primary" data-testid="copy-order">
               {copied ? "Format tersalin" : "Copy Format Order"}
             </button>
+            <a
+              href={whatsappLink(message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              data-testid="order-whatsapp"
+              style={{ background: "#6B2D3E", color: "#FDF9F4", borderColor: "#6B2D3E" }}
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Kirim via WhatsApp
+            </a>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="btn-secondary">
               DM @kalamomen.invites
             </a>
