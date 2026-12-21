@@ -11,7 +11,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { HeroEnvelope } from './components/HeroEnvelope';
+import { HeroShowcase } from './components/HeroShowcase';
 import { Customizer } from './components/Customizer';
 import { Portfolio } from './components/Portfolio';
 import {
@@ -193,9 +193,9 @@ export default function App() {
             </div>
           </div>
 
-          {/* Hero Interactive Envelope Preview */}
+          {/* Hero Interactive Style Showcase */}
           <div className="lg:col-span-5">
-            <HeroEnvelope />
+            <HeroShowcase />
           </div>
         </div>
       </section>
@@ -222,108 +222,161 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8">
             {TIER_OPTIONS.map((tier) => (
               <div
                 key={tier.id}
-                className={`relative flex flex-col rounded-3xl border p-7 transition ${
+                className={`relative flex flex-col overflow-hidden rounded-3xl border transition ${
                   tier.highlighted
                     ? 'border-[#C5A472] bg-gradient-to-b from-[#3D2A1D] to-[#2F2016] text-[#FBF7F0] shadow-[0_24px_60px_-20px_rgba(61,42,29,0.45)]'
                     : 'border-[#E5D7C3] bg-[#FDFBF7] text-[#3D2A1D] shadow-xs'
                 }`}
               >
-                {tier.badge && (
+                {/* Visual preview thumbnail */}
+                <div
+                  className={`relative flex h-[300px] items-center justify-center overflow-hidden sm:h-[330px] ${
+                    tier.highlighted
+                      ? 'bg-gradient-to-br from-[#4A3526] via-[#3D2A1D] to-[#2A1C13]'
+                      : 'bg-gradient-to-br from-[#F7F1E8] via-[#F1E8DA] to-[#E9DDCB]'
+                  }`}
+                >
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-70"
+                    style={{
+                      background: tier.highlighted
+                        ? 'radial-gradient(55% 60% at 50% 55%, rgba(197,164,114,0.28), transparent 75%)'
+                        : 'radial-gradient(55% 60% at 50% 55%, rgba(255,255,255,0.55), transparent 75%)',
+                    }}
+                  />
+                  {tier.thumbnails.length === 1 ? (
+                    <img
+                      src={tier.thumbnails[0].src}
+                      alt={tier.thumbnails[0].alt}
+                      loading="lazy"
+                      className="relative h-[250px] w-[250px] rounded-2xl object-cover shadow-[0_24px_45px_-20px_rgba(61,42,29,0.45)] ring-1 ring-[#C5A472]/30 sm:h-[280px] sm:w-[280px]"
+                    />
+                  ) : (
+                    <div className="relative flex items-end justify-center gap-4 pt-4">
+                      {tier.thumbnails.map((thumb, idx) => (
+                        <div
+                          key={thumb.src}
+                          className={`relative w-[124px] rounded-[24px] bg-gradient-to-br from-[#3a3a3c] via-[#111] to-[#2a2a2c] p-[5px] shadow-[0_24px_45px_-18px_rgba(0,0,0,0.55)] sm:w-[138px] ${
+                            idx === 0 ? '-rotate-3 translate-y-2' : 'rotate-3'
+                          }`}
+                        >
+                          <div className="relative aspect-[9/18.5] overflow-hidden rounded-[20px] bg-[#FBF7F0]">
+                            <img
+                              src={thumb.src}
+                              alt={thumb.alt}
+                              loading="lazy"
+                              className="absolute inset-0 h-full w-full object-cover"
+                            />
+                            <span className="absolute top-2 left-1/2 h-[9px] w-[36px] -translate-x-1/2 rounded-full bg-[#0b0b0c]" />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <span
-                    className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase ${
-                      tier.highlighted
-                        ? 'bg-[#C5A472] text-[#2A1C13]'
-                        : 'bg-[#F4ECE1] text-[#8A673B]'
+                    className={`absolute top-4 left-4 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase ${
+                      tier.highlighted ? 'bg-[#C5A472] text-[#2A1C13]' : 'bg-[#FBF7F0]/90 text-[#8A673B]'
                     }`}
                   >
                     {tier.badge}
                   </span>
-                )}
-
-                <h3 className="mt-4 font-serif text-3xl font-medium">{tier.name}</h3>
-                <p
-                  className={`mt-2 text-xs leading-relaxed sm:text-sm ${
-                    tier.highlighted ? 'text-[#DFD0BE]' : 'text-[#6B5442]'
-                  }`}
-                >
-                  {tier.description}
-                </p>
-
-                <div
-                  className={`mt-4 rounded-2xl border p-3.5 ${
-                    tier.highlighted
-                      ? 'border-[#C5A472]/40 bg-[#C5A472]/10'
-                      : 'border-[#E5D7C3] bg-[#F4ECE1]/70'
-                  }`}
-                >
-                  <p
-                    className={`text-[10px] font-semibold tracking-[0.16em] uppercase ${
-                      tier.highlighted ? 'text-[#D4B788]' : 'text-[#7D8E70]'
-                    }`}
-                  >
-                    {tier.styleLabel}
-                  </p>
-                  <p
-                    className={`mt-1 text-xs leading-relaxed ${
-                      tier.highlighted ? 'text-[#F2E9DD]' : 'text-[#4E3929]'
-                    }`}
-                  >
-                    {tier.styleDetail}
-                  </p>
                 </div>
 
-                <div className="mt-6 border-y border-current/15 py-5">
-                  {tier.normalPrice && (
-                    <p
-                      className={`text-xs ${
-                        tier.highlighted ? 'text-[#B9A48D]' : 'text-[#9A8573]'
+                <div className="flex flex-1 flex-col p-7">
+                  <div className="flex items-baseline gap-3">
+                    <span
+                      className={`font-serif text-2xl italic ${
+                        tier.highlighted ? 'text-[#C5A472]' : 'text-[#9C7A4C]'
                       }`}
                     >
-                      {tier.badge} · Normal <span className="line-through">{formatIDR(tier.normalPrice)}</span>
-                    </p>
-                  )}
-                  <p className="mt-1 font-serif text-3xl font-semibold">
-                    {formatIDR(tier.price)}
-                  </p>
+                      {tier.number}
+                    </span>
+                    <span className={`h-px flex-1 ${tier.highlighted ? 'bg-[#C5A472]/35' : 'bg-[#E5D7C3]'}`} />
+                  </div>
+                  <h3 className="mt-2 font-serif text-3xl font-medium sm:text-4xl">{tier.name}</h3>
                   <p
-                    className={`mt-1.5 text-xs ${
-                      tier.highlighted ? 'text-[#D4B788]' : 'text-[#7D8E70]'
+                    className={`mt-2 text-xs leading-relaxed sm:text-sm ${
+                      tier.highlighted ? 'text-[#DFD0BE]' : 'text-[#6B5442]'
                     }`}
                   >
-                    Estimasi {tier.timeline} • {tier.activePeriod}
+                    {tier.description}
                   </p>
-                </div>
 
-                <ul className="mt-6 flex-1 space-y-3">
-                  {tier.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-xs leading-relaxed sm:text-sm">
-                      <Check
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          tier.highlighted ? 'text-[#C5A472]' : 'text-[#7D8E70]'
+                  <div
+                    className={`mt-4 rounded-2xl border p-3.5 ${
+                      tier.highlighted
+                        ? 'border-[#C5A472]/40 bg-[#C5A472]/10'
+                        : 'border-[#E5D7C3] bg-[#F4ECE1]/70'
+                    }`}
+                  >
+                    <p
+                      className={`text-[10px] font-semibold tracking-[0.16em] uppercase ${
+                        tier.highlighted ? 'text-[#D4B788]' : 'text-[#7D8E70]'
+                      }`}
+                    >
+                      {tier.styleLabel}
+                    </p>
+                    <p
+                      className={`mt-1 text-xs leading-relaxed ${
+                        tier.highlighted ? 'text-[#F2E9DD]' : 'text-[#4E3929]'
+                      }`}
+                    >
+                      {tier.styleDetail}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-y border-current/15 py-5">
+                    {tier.normalPrice && (
+                      <p
+                        className={`text-xs ${
+                          tier.highlighted ? 'text-[#B9A48D]' : 'text-[#9A8573]'
                         }`}
-                      />
-                      <span className={tier.highlighted ? 'text-[#F2E9DD]' : 'text-[#4E3929]'}>
-                        {feat}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                      >
+                        Soft-Launch Promo · Normal{' '}
+                        <span className="line-through">{formatIDR(tier.normalPrice)}</span>
+                      </p>
+                    )}
+                    <p className="mt-1 font-serif text-4xl font-semibold">{formatIDR(tier.price)}</p>
+                    <p
+                      className={`mt-1.5 text-xs ${
+                        tier.highlighted ? 'text-[#D4B788]' : 'text-[#7D8E70]'
+                      }`}
+                    >
+                      {tier.timeline} • {tier.activePeriod}
+                    </p>
+                  </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleChooseTier(tier.id)}
-                  className={`mt-8 w-full cursor-pointer rounded-full px-5 py-3 text-xs font-semibold tracking-wide transition ${
-                    tier.highlighted
-                      ? 'bg-[#C5A472] text-[#2A1C13] hover:bg-[#D4B788]'
-                      : 'bg-[#3D2A1D] text-[#FBF7F0] hover:bg-[#523928]'
-                  }`}
-                >
-                  Simulasikan Paket Ini di Customizer
-                </button>
+                  <ul className="mt-6 flex-1 space-y-3">
+                    {tier.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-xs leading-relaxed sm:text-sm">
+                        <Check
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            tier.highlighted ? 'text-[#C5A472]' : 'text-[#7D8E70]'
+                          }`}
+                        />
+                        <span className={tier.highlighted ? 'text-[#F2E9DD]' : 'text-[#4E3929]'}>
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={() => handleChooseTier(tier.id)}
+                    className={`mt-8 w-full cursor-pointer rounded-full px-5 py-3 text-xs font-semibold tracking-wide transition ${
+                      tier.highlighted
+                        ? 'bg-[#C5A472] text-[#2A1C13] hover:bg-[#D4B788]'
+                        : 'bg-[#3D2A1D] text-[#FBF7F0] hover:bg-[#523928]'
+                    }`}
+                  >
+                    Simulasikan Paket Ini di Customizer
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -347,7 +400,7 @@ export default function App() {
                     <strong>auto-generator link personal (?to=Nama+Tamu)</strong>,{' '}
                     <strong>template chat WhatsApp siap kirim</strong>, dan{' '}
                     <strong>tab rekap RSVP real-time</strong>. Praktis, fleksibel kapan saja. Butuh dibantu
-                    input &amp; manage tamu? Tersedia add-on <em>Done-For-You Guest List</em> (+Rp 200.000).
+                    input &amp; manage tamu? Tersedia add-on <em>Admin Guest List &amp; WA Blast</em> (+Rp 200.000).
                   </p>
                 </div>
               </div>
@@ -392,10 +445,10 @@ export default function App() {
           </div>
 
           {/* Estimated Timelines Strip */}
-          <div className="mt-10 grid gap-4 rounded-3xl border border-[#DFCBB0] bg-[#FDFBF7] p-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 rounded-3xl border border-[#DFCBB0] bg-[#FDFBF7] p-6 sm:grid-cols-3">
             <div className="rounded-2xl bg-[#FBF7F0] p-4">
               <p className="text-[11px] font-semibold tracking-wider text-[#8A715B] uppercase">
-                Minimalist / Plain
+                01 · Minimalist / Plain
               </p>
               <p className="mt-1 font-serif text-2xl font-semibold text-[#3D2A1D]">
                 1–2 Hari Kerja
@@ -403,18 +456,10 @@ export default function App() {
             </div>
             <div className="rounded-2xl bg-[#FBF7F0] p-4">
               <p className="text-[11px] font-semibold tracking-wider text-[#8A715B] uppercase">
-                Watercolor / Storybook
+                02 · Watercolor / Illustrated
               </p>
               <p className="mt-1 font-serif text-2xl font-semibold text-[#3D2A1D]">
                 3–5 Hari Kerja
-              </p>
-            </div>
-            <div className="rounded-2xl bg-[#FBF7F0] p-4">
-              <p className="text-[11px] font-semibold tracking-wider text-[#8A715B] uppercase">
-                Full Custom Exclusive
-              </p>
-              <p className="mt-1 font-serif text-2xl font-semibold text-[#3D2A1D]">
-                5–7 Hari Kerja
               </p>
             </div>
             <div className="rounded-2xl border border-[#C5A472]/45 bg-[#C5A472]/12 p-4">

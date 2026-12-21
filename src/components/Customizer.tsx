@@ -239,6 +239,7 @@ export function Customizer({ selectedTierId, onSelectTierId }: CustomizerProps) 
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-serif text-xl font-semibold text-[#3D2A1D]">
+                            <span className="mr-1.5 font-normal text-[#9C7A4C] italic">{tier.number}</span>
                             {tier.name}
                           </span>
                           {tier.badge && (

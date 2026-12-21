@@ -45,3 +45,16 @@
 .animate-seal-pulse {
   animation: sealPulse 2.4s ease-in-out infinite;
 }
+
+@keyframes kmFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.km-fade-in {
+  animation: kmFadeIn 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-fade-in, .animate-float-slow, .animate-seal-pulse { animation: none; }
+}

@@ -30,7 +30,7 @@ export interface VisualStyleOption {
 }
 
 export interface TierOption {
-  id: 'minimalist' | 'watercolor' | 'exclusive';
+  id: 'minimalist' | 'watercolor';
   name: string;
   badge?: string;
   price: number;
@@ -43,6 +43,8 @@ export interface TierOption {
   description: string;
   features: string[];
   highlighted?: boolean;
+  number: string;
+  thumbnails: { src: string; alt: string; kind: 'square' | 'phone' }[];
 }
 
 export interface AddOnOption {
@@ -216,64 +218,54 @@ export const TIER_OPTIONS: TierOption[] = [
   {
     id: 'minimalist',
     name: 'Minimalist / Plain',
-    badge: 'Promo Soft-Launch',
-    price: 199000,
-    normalPrice: 299000,
+    number: '01',
+    badge: 'Soft-Launch Promo',
+    price: 149000,
+    normalPrice: 249000,
     timeline: '1–2 hari kerja',
     revisions: '2× revisi minor',
     activePeriod: 'Masa aktif 6 bulan',
     styleLabel: 'Gaya Visual: Plain / Minimalist',
-    styleDetail: 'Desain clean & elegan atau pakai foto sendiri — amplop emboss dengan wax seal.',
-    description: 'Untuk yang suka tampilan bersih, elegan, dan timeless: gaya minimalist/plain atau foto sendiri, dibuka lewat amplop emboss dengan wax seal.',
+    styleDetail: 'Tipografi & layout clean minimalis, atau pakai foto prewed sendiri — dibuka lewat amplop segel lilin interaktif.',
+    description: 'Untuk yang suka tampilan bersih, elegan, dan timeless: desain minimalis atau foto prewed sendiri.',
     features: [
-      'Amplop emboss interaktif dengan wax seal',
-      'Gaya clean/elegan atau foto sendiri (Prewed / Portrait)',
-      'Kustomisasi warna, font & musik latar',
-      'Countdown, Google Maps, RSVP & Ucapan real-time',
-      'Self-Service Client Google Sheet (auto-link ?to= + rekap RSVP)',
+      'Tipografi & layout clean minimalis atau foto prewed sendiri',
+      'Amplop segel lilin interaktif',
+      'Auto musik latar',
+      'RSVP & ucapan tamu real-time',
+      'Amplop digital / Wedding Gift',
+      'Self-Service Guest Sheet (auto-link ?to= + rekap RSVP)',
       'Gratis 2× revisi minor • Masa aktif 6 bulan',
     ],
+    thumbnails: [{ src: '/images/embossed-envelope.webp', alt: 'Amplop emboss dengan segel lilin burgundy', kind: 'square' }],
   },
   {
     id: 'watercolor',
-    name: 'Watercolor / Storybook',
+    name: 'Watercolor / Illustrated',
+    number: '02',
     badge: 'Most Popular',
-    price: 499000,
+    price: 299000,
+    normalPrice: 449000,
     timeline: '3–5 hari kerja',
     revisions: '3× revisi minor',
     activePeriod: 'Masa aktif 12 bulan',
-    styleLabel: 'Gaya Visual: Ilustrasi Watercolor / Storybook',
-    styleDetail: 'Ilustrasi watercolor custom (gazebo, angsa, kastil, floral) atau mix ilustrasi + foto.',
-    description: 'Undangan bercerita dengan ilustrasi watercolor custom — gazebo, angsa, kastil, atau floral — atau mix ilustrasi dengan fotomu.',
+    styleLabel: 'Gaya Visual: Ilustrasi Watercolor',
+    styleDetail: 'Custom ilustrasi watercolor (angsa, gazebo, kastil, floral) atau mix dengan foto prewed, dengan palet warna & vibe custom.',
+    description: 'Undangan bercerita dengan ilustrasi watercolor custom — angsa, gazebo, kastil, atau floral — atau mix dengan foto prewed.',
     features: [
-      'Semua fitur Minimalist / Plain',
-      'Ilustrasi watercolor custom (gazebo, angsa, kastil, floral)',
-      'Bisa mix ilustrasi + foto sendiri',
-      'Love story timeline & galeri editorial interaktif',
-      'Self-Service Client Google Sheet + template chat WA siap kirim',
+      'Custom ilustrasi watercolor (angsa, gazebo, kastil, floral)',
+      'Bisa mix ilustrasi dengan foto prewed',
+      'Palet warna & vibe custom',
+      'Semua fitur interaktif Minimalist / Plain',
+      'Love story timeline & galeri editorial',
+      'Self-Service Guest Sheet + template chat WA siap kirim',
       'Gratis 3× revisi minor • Masa aktif 12 bulan',
     ],
-    highlighted: true,
-  },
-  {
-    id: 'exclusive',
-    name: 'Full Custom Exclusive',
-    badge: 'Full Custom',
-    price: 999000,
-    timeline: '5–7 hari kerja',
-    revisions: '3× revisi + sesi review',
-    activePeriod: 'Masa aktif 12 bulan',
-    styleLabel: 'Gaya Visual: 100% Dibuat Khusus dari Nol',
-    styleDetail: 'Desain, layout, dan interaksi dirancang khusus sesuai tema/venue impianmu + custom domain pribadi.',
-    description: 'Desain 100% dibuat khusus dari nol sesuai tema atau venue impianmu, lengkap dengan custom domain pribadi dan prioritas pengerjaan.',
-    features: [
-      'Desain, layout & micro-animations 100% khusus dari nol',
-      'Sesuai tema / venue impianmu',
-      'Termasuk custom domain pribadi',
-      'Multi-event / multi-sesi (Akad, Resepsi, Afterparty)',
-      'Self-Service Client Google Sheet + prioritas support',
-      'Masa aktif 12 bulan (bisa diperpanjang)',
+    thumbnails: [
+      { src: '/images/watercolor-swans.webp', alt: 'Ilustrasi watercolor dua angsa di danau', kind: 'phone' },
+      { src: '/images/watercolor-garden.webp', alt: 'Ilustrasi watercolor gazebo taman bunga', kind: 'phone' },
     ],
+    highlighted: true,
   },
 ];
 
@@ -300,7 +292,7 @@ export const ADD_ON_OPTIONS: AddOnOption[] = [
   },
   {
     id: 'dfy-guest',
-    label: 'Done-For-You Guest List & WA Blast Support',
+    label: 'Admin Guest List & WA Blast',
     detail: 'Tim kami bantu input daftar tamu & siapkan pesan WA',
     price: 200000,
   },
@@ -411,15 +403,15 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Bagaimana ketentuan revisi desain?',
-    a: 'Revisi minor (perubahan teks, tanggal, jam, lokasi, susunan acara, atau ganti foto) GRATIS sesuai kuota paket: 2× untuk Minimalist / Plain dan 3× untuk Watercolor / Storybook serta Full Custom Exclusive. Perubahan tema, palet, atau konsep ilustrasi secara total setelah preview jadi akan dihitung sebagai add-on.',
+    a: 'Revisi minor (perubahan teks, tanggal, jam, lokasi, susunan acara, atau ganti foto) GRATIS sesuai kuota paket: 2× untuk Minimalist / Plain dan 3× untuk Watercolor / Illustrated. Perubahan tema, palet, atau konsep ilustrasi secara total setelah preview jadi akan dihitung sebagai add-on.',
   },
   {
     q: 'Berapa lama masa aktif link undangan digitalnya?',
-    a: 'Masa aktif link adalah 6 bulan untuk paket Minimalist / Plain dan 12 bulan untuk paket Watercolor / Storybook serta Full Custom Exclusive. Ingin tetap menyimpan kenangannya lebih lama? Masa aktif bisa diperpanjang kapan saja.',
+    a: 'Masa aktif link adalah 6 bulan untuk paket Minimalist / Plain dan 12 bulan untuk paket Watercolor / Illustrated. Ingin tetap menyimpan kenangannya lebih lama? Masa aktif bisa diperpanjang kapan saja.',
   },
   {
     q: 'Bagaimana cara kirim undangan ke banyak tamu? Apakah Kala Momen yang kelola?',
-    a: 'Setiap paket sudah termasuk Self-Service Client Google Sheet milikmu sendiri! Di dalamnya sudah tersedia generator link otomatis (?to=Nama+Tamu), template pesan WhatsApp siap kirim, dan tab rekap RSVP real-time—jadi kamu bebas tambah/edit tamu kapan saja tanpa repot menunggu admin. Kalau ingin kami yang bantu input & siapkan blast tamu, tersedia add-on Done-For-You Guest List (+Rp 200.000).',
+    a: 'Setiap paket sudah termasuk Self-Service Client Google Sheet milikmu sendiri! Di dalamnya sudah tersedia generator link otomatis (?to=Nama+Tamu), template pesan WhatsApp siap kirim, dan tab rekap RSVP real-time—jadi kamu bebas tambah/edit tamu kapan saja tanpa repot menunggu admin. Kalau ingin kami yang bantu input & siapkan blast tamu, tersedia add-on Admin Guest List & WA Blast (+Rp 200.000).',
   },
   {
     q: 'Apakah bisa reschedule tanggal acara setelah undangan jadi?',
