@@ -19,7 +19,7 @@ export interface VibeOption {
   accent: string;
   muted: string;
   swatch: [string, string, string];
-  motif: 'classic' | 'botanical' | 'blush' | 'burgundy' | 'espresso';
+  motif: 'classic' | 'botanical' | 'blush' | 'dusty-blue' | 'lilac' | 'custom';
 }
 
 export interface VisualStyleOption {
@@ -65,6 +65,7 @@ export interface PortfolioItem {
   pills: string[];
   theme: 'bloomshire' | 'gazebo' | 'blush' | 'curtains' | 'embossed' | 'sweet17';
   sampleName: string;
+  preview: string;
 }
 
 export const EVENT_OPTIONS: EventOption[] = [
@@ -132,85 +133,135 @@ export const EVENT_OPTIONS: EventOption[] = [
 
 export const VIBE_OPTIONS: VibeOption[] = [
   {
-    id: 'ivory-champagne',
-    name: 'Warm Ivory & Champagne',
-    tagline: 'Timeless Classic',
-    bg: '#FBF7F0',
-    surface: '#F4ECE1',
-    text: '#3D2A1D',
-    accent: '#C5A472',
-    muted: '#7B6756',
-    swatch: ['#FBF7F0', '#C5A472', '#3D2A1D'],
-    motif: 'classic',
-  },
-  {
-    id: 'sage-botanical',
-    name: 'Sage Botanical Fairytale',
+    id: 'sage',
+    name: 'Sage',
     tagline: 'Garden Watercolor',
     bg: '#F4F6F1',
     surface: '#E6ECE0',
     text: '#2B3A2A',
     accent: '#7D8E70',
     muted: '#5D6E59',
-    swatch: ['#F4F6F1', '#7D8E70', '#2B3A2A'],
+    swatch: ['#F4F6F1', '#A9B99B', '#7D8E70'],
     motif: 'botanical',
   },
   {
-    id: 'blush-silk',
-    name: 'Blush Pink & Silk',
+    id: 'blush',
+    name: 'Blush',
     tagline: 'Romantic Fairytale',
     bg: '#FDF5F6',
     surface: '#F7E6E9',
     text: '#4A2B32',
     accent: '#C98A95',
     muted: '#8B626B',
-    swatch: ['#FDF5F6', '#E4B5BE', '#4A2B32'],
+    swatch: ['#FDF5F6', '#E4B5BE', '#C98A95'],
     motif: 'blush',
   },
   {
-    id: 'burgundy-wax',
-    name: 'Burgundy Wax Seal',
-    tagline: 'Royal Editorial',
-    bg: '#FAF5F2',
-    surface: '#F1E5DF',
-    text: '#3A181F',
-    accent: '#7E2634',
-    muted: '#7A565C',
-    swatch: ['#FAF5F2', '#7E2634', '#C5A472'],
-    motif: 'burgundy',
+    id: 'dusty-blue',
+    name: 'Dusty Blue',
+    tagline: 'Soft & Dreamy',
+    bg: '#F3F6F9',
+    surface: '#E3EAF1',
+    text: '#2C3A48',
+    accent: '#8CA3B8',
+    muted: '#5F7386',
+    swatch: ['#F3F6F9', '#B7C7D6', '#8CA3B8'],
+    motif: 'dusty-blue',
   },
   {
-    id: 'minimalist-espresso',
-    name: 'Modern Minimalist Espresso',
-    tagline: 'Clean Chic',
-    bg: '#2A1E17',
-    surface: '#3A2A21',
-    text: '#F8F3EC',
-    accent: '#D4B788',
-    muted: '#C2B1A0',
-    swatch: ['#2A1E17', '#D4B788', '#F8F3EC'],
-    motif: 'espresso',
+    id: 'lilac',
+    name: 'Lilac',
+    tagline: 'Sweet & Ethereal',
+    bg: '#F8F5FB',
+    surface: '#ECE5F3',
+    text: '#3B2F49',
+    accent: '#A692BE',
+    muted: '#75658A',
+    swatch: ['#F8F5FB', '#D2C5E2', '#A692BE'],
+    motif: 'lilac',
+  },
+  {
+    id: 'ivory-gold',
+    name: 'Ivory-Gold',
+    tagline: 'Timeless Classic',
+    bg: '#FBF7F0',
+    surface: '#F4ECE1',
+    text: '#3D2A1D',
+    accent: '#C5A472',
+    muted: '#7B6756',
+    swatch: ['#FBF7F0', '#E3D0AC', '#C5A472'],
+    motif: 'classic',
+  },
+  {
+    id: 'custom-color',
+    name: 'Custom',
+    tagline: 'Tulis warna / palet sendiri',
+    bg: '#FBF7F0',
+    surface: '#F4ECE1',
+    text: '#3D2A1D',
+    accent: '#9C7A4C',
+    muted: '#7B6756',
+    swatch: ['#A9B99B', '#E4B5BE', '#A692BE'],
+    motif: 'custom',
   },
 ];
 
-export const VISUAL_STYLES: VisualStyleOption[] = [
+export interface IllustrationOption {
+  id: string;
+  label: string;
+  subtitle: string;
+  badge: string;
+  image?: string;
+  tierHint: 'watercolor' | 'minimalist' | 'both';
+}
+
+export const ILLUSTRATION_OPTIONS: IllustrationOption[] = [
   {
-    id: 'illustration',
-    label: 'Full Ilustrasi Custom',
-    subtitle: 'Watercolor / Storybook',
-    badge: 'Full Ilustrasi Watercolor',
+    id: 'swans',
+    label: 'Swans',
+    subtitle: 'Dua angsa watercolor',
+    badge: 'Watercolor Swans',
+    image: '/images/portfolio/curtains-open.webp',
+    tierHint: 'watercolor',
   },
   {
-    id: 'photo',
-    label: 'Foto Sendiri',
-    subtitle: 'Prewed / Portrait Editorial',
-    badge: 'Editorial Photo Layout',
+    id: 'floral-garden',
+    label: 'Floral Garden',
+    subtitle: 'Taman bunga & peony',
+    badge: 'Watercolor Floral Garden',
+    image: '/images/portfolio/bloomshire-open.webp',
+    tierHint: 'watercolor',
   },
   {
-    id: 'mix',
-    label: 'Mix (Ilustrasi + Foto)',
-    subtitle: 'Artistic & Personal',
-    badge: 'Mix Ilustrasi & Foto',
+    id: 'castle',
+    label: 'Istana Fairytale',
+    subtitle: 'Kastil dongeng blush',
+    badge: 'Watercolor Fairytale Castle',
+    image: '/images/portfolio/blush-open.webp',
+    tierHint: 'watercolor',
+  },
+  {
+    id: 'gazebo',
+    label: 'Gazebo',
+    subtitle: 'Gazebo taman & wisteria',
+    badge: 'Watercolor Gazebo',
+    image: '/images/portfolio/gazebo-open.webp',
+    tierHint: 'watercolor',
+  },
+  {
+    id: 'custom-illustration',
+    label: 'Custom',
+    subtitle: 'Tulis request bebas',
+    badge: 'Ilustrasi Custom Request',
+    tierHint: 'watercolor',
+  },
+  {
+    id: 'plain',
+    label: 'Tanpa Ilustrasi',
+    subtitle: 'Minimalis / foto prewed',
+    badge: 'Minimalist / Plain',
+    image: '/images/portfolio/embossed-open.webp',
+    tierHint: 'minimalist',
   },
 ];
 
@@ -314,6 +365,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     url: 'https://audrey-remi-bloomshire.vercel.app/?to=Tamu+Undangan',
     pills: ['Watercolor Botanical', 'Auto Music', 'Interactive RSVP'],
     theme: 'bloomshire',
+    preview: '/images/portfolio/bloomshire-open.webp',
     sampleName: 'Clara & Daniel',
   },
   {
@@ -325,6 +377,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     url: 'https://audrey-remi-garden-gazebo.vercel.app/?to=Tamu+Undangan',
     pills: ['Full-Bleed Arch', 'Wisteria Art', 'Romantic Scroll'],
     theme: 'gazebo',
+    preview: '/images/portfolio/gazebo-open.webp',
     sampleName: 'Clara & Daniel',
   },
   {
@@ -336,6 +389,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     url: 'https://audrey-remi-blush-bloom.vercel.app/?to=Tamu+Undangan',
     pills: ['Fairytale Castle', 'Blush & Ivory', 'Dreamy Motion'],
     theme: 'blush',
+    preview: '/images/portfolio/blush-open.webp',
     sampleName: 'Clara & Daniel',
   },
   {
@@ -347,6 +401,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     url: 'https://audrey-remi-curtains-swans.vercel.app/?to=Tamu+Undangan',
     pills: ['Parting Curtains', 'Classic Swans', 'Tactile Reveal'],
     theme: 'curtains',
+    preview: '/images/portfolio/curtains-open.webp',
     sampleName: 'Clara & Daniel',
   },
   {
@@ -358,6 +413,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     url: 'https://audrey-remi-embossed.vercel.app/?to=Tamu+Undangan',
     pills: ['Burgundy Wax Seal', 'Embossed Paper', 'Royal Editorial'],
     theme: 'embossed',
+    preview: '/images/portfolio/embossed-open.webp',
     sampleName: 'Clara & Daniel',
   },
   {
@@ -369,6 +425,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     url: 'https://sweet17-invitation-demo.vercel.app/?to=Maya',
     pills: ['Sweet 17 / Birthday', 'Modern Chic', 'Guest RSVP'],
     theme: 'sweet17',
+    preview: '/images/portfolio/sweet17-open.webp',
     sampleName: "Maya's 17th",
   },
 ];
@@ -376,25 +433,43 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 export const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Konsultasi & Pilih Paket',
-    desc: 'Coba customizer kami, pilih nuansa & paket favoritmu, lalu kirim brief ke DM Instagram @kalamomen.invites.',
+    title: 'Pilih Vibe & Kirim Format Order',
+    desc: 'Racik warna, ilustrasi watercolor, dan paket di customizer, lalu kirim Format Order ke DM Instagram @kalamomen.invites atau WhatsApp.',
   },
   {
     step: '02',
-    title: 'Isi Brief & DP 50%',
-    desc: 'Kirim detail acara, foto/referensi (jika ada), dan konfirmasi DP 50% untuk mengamankan slot pengerjaan.',
+    title: 'Konfirmasi & DP 50%',
+    desc: 'Kami konfirmasi konsep, ketersediaan slot, dan total harga. Setelah DP 50%, slot pengerjaanmu langsung diamankan.',
   },
   {
     step: '03',
-    title: 'Preview & Revisi',
-    desc: 'Kami kirim link preview interaktif agar kamu bisa cek langsung di HP dan ajukan revisi minor sesuai kuota paket.',
+    title: 'Kirim Data Acara, Foto & Lagu',
+    desc: 'Kirim detail acara (nama, tanggal, jam, lokasi, rekening gift), foto prewed bila ada, dan lagu favorit untuk musik latar.',
   },
   {
     step: '04',
-    title: 'Pelunasan, Live Link & Guest Sheet',
-    desc: 'Setelah pelunasan 50%, link final aktif (open to all) dan Self-Service Client Google Sheet langsung diserahkan ke kamu.',
+    title: 'Cek Preview & Revisi',
+    desc: 'Kami kirim link preview interaktif untuk kamu cek langsung di HP. Revisi minor gratis sesuai kuota paket.',
+  },
+  {
+    step: '05',
+    title: 'Pelunasan 50% & Link Live',
+    desc: 'Setelah preview kamu setujui, lakukan pelunasan 50%. Link undangan final langsung live (open to all) + Self-Service Guest Sheet diserahkan.',
   },
 ];
+
+export const FORMAT_ORDER_TEMPLATE = [
+  'FORMAT ORDER — KALA MOMEN',
+  'Nama Pemesan:',
+  'Jenis Acara:',
+  'Nama Pasangan / Yang Berulang Tahun:',
+  'Paket: 01 Minimalist / Plain (Rp 149.000) / 02 Watercolor / Illustrated (Rp 299.000)',
+  'Warna: Sage / Blush / Dusty Blue / Lilac / Ivory-Gold / Custom: ___',
+  'Ilustrasi Watercolor: Swans / Floral Garden / Istana Fairytale / Gazebo / Custom: ___',
+  'Tanggal Acara:',
+  'Add-Ons (opsional):',
+  'Catatan / Request:',
+].join('\n');
 
 export const FAQ_ITEMS = [
   {

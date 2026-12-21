@@ -421,11 +421,11 @@ export default function App() {
               Alur Pemesanan &amp; Timeline
             </span>
             <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#3D2A1D] sm:text-5xl">
-              4 Langkah Mudah Menuju <span className="italic text-[#9C7A4C]">Undangan Impianmu</span>
+              Cara Order di Kala Momen: <span className="italic text-[#9C7A4C]">5 Langkah Mudah</span>
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}

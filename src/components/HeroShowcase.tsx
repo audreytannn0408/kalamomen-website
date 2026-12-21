@@ -1,29 +1,28 @@
 import { useState } from 'react';
 import { RotateCcw, Sparkles } from 'lucide-react';
-import { HeroEnvelope } from './HeroEnvelope';
 
-type HeroStyle = 'minimalist' | 'swans' | 'garden';
+type HeroStyle = 'swans' | 'garden' | 'castle';
 
 const STYLES: { id: HeroStyle; label: string; number: string; caption: string; tier: string }[] = [
   {
-    id: 'minimalist',
-    label: 'Minimalist Wax Seal',
-    number: '01',
-    caption: 'Ketuk segel lilin burgundy untuk membuka amplop emboss.',
-    tier: 'Paket 01 · Minimalist / Plain',
-  },
-  {
     id: 'swans',
     label: 'Watercolor Swans',
-    number: '02',
+    number: '01',
     caption: 'Ketuk "Buka Cerita Kami" untuk membuka undangan watercolor angsa.',
     tier: 'Paket 02 · Watercolor / Illustrated',
   },
   {
     id: 'garden',
     label: 'Floral Garden',
-    number: '03',
+    number: '02',
     caption: 'Ketuk "Buka Undangan" untuk membuka undangan taman floral watercolor.',
+    tier: 'Paket 02 · Watercolor / Illustrated',
+  },
+  {
+    id: 'castle',
+    label: 'Fairytale Castle',
+    number: '03',
+    caption: 'Ketuk "Buka Undangan" untuk membuka undangan istana fairytale watercolor.',
     tier: 'Paket 02 · Watercolor / Illustrated',
   },
 ];
@@ -57,24 +56,44 @@ function Ornament() {
 }
 
 interface PhoneProps {
-  variant: 'swans' | 'garden';
+  variant: HeroStyle;
 }
 
 function WatercolorPhone({ variant }: PhoneProps) {
   const [opened, setOpened] = useState(false);
   const isSwans = variant === 'swans';
-  const art = isSwans ? '/images/watercolor-swans.webp' : '/images/watercolor-garden.webp';
+  const CONF = {
+    swans: {
+      art: '/images/hero/swans.webp',
+      alt: 'Ilustrasi watercolor dua angsa membentuk hati di danau dengan willow dan mawar',
+      pos: 'center 32%',
+      glow: 'radial-gradient(60% 55% at 50% 40%, rgba(190,205,170,0.38), rgba(244,236,225,0) 75%)',
+      venue: 'Taman Botani, Bandung',
+    },
+    garden: {
+      art: '/images/hero/floral-garden.webp',
+      alt: 'Undangan watercolor taman bunga dan peony yang sudah terbuka, Clara & Daniel',
+      pos: 'center top',
+      glow: 'radial-gradient(60% 55% at 50% 40%, rgba(196,205,170,0.36), rgba(244,236,225,0) 75%)',
+      venue: 'Bloomshire Garden, Bandung',
+    },
+    castle: {
+      art: '/images/hero/fairytale-castle.webp',
+      alt: 'Undangan watercolor istana fairytale blush yang sudah terbuka, Clara & Daniel',
+      pos: 'center top',
+      glow: 'radial-gradient(60% 55% at 50% 40%, rgba(226,181,190,0.40), rgba(244,236,225,0) 75%)',
+      venue: 'Rosewood Castle Garden, Jakarta',
+    },
+  } as const;
+  const conf = CONF[variant];
+  const art = conf.art;
 
   return (
     <div className="relative mx-auto flex w-full max-w-[420px] flex-col items-center">
       {/* Editorial backdrop */}
       <div
         className="pointer-events-none absolute -inset-x-4 top-6 bottom-10 rounded-[44px] opacity-90"
-        style={{
-          background: isSwans
-            ? 'radial-gradient(60% 55% at 50% 40%, rgba(190,205,170,0.38), rgba(244,236,225,0) 75%)'
-            : 'radial-gradient(60% 55% at 50% 40%, rgba(214,190,196,0.32), rgba(244,236,225,0) 75%)',
-        }}
+        style={{ background: conf.glow }}
       />
 
       <div className="relative animate-float-slow">
@@ -89,19 +108,24 @@ function WatercolorPhone({ variant }: PhoneProps) {
             {/* Watercolor artwork */}
             <img
               src={art}
-              alt={
-                isSwans
-                  ? 'Ilustrasi watercolor dua angsa membentuk hati di danau dengan willow dan mawar'
-                  : 'Ilustrasi watercolor gazebo taman dengan wisteria dan mawar'
-              }
+              alt={conf.alt}
               className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out ${
                 opened ? 'scale-[1.08] -translate-y-3' : 'scale-100'
               }`}
-              style={{ objectPosition: isSwans ? 'center 32%' : 'center 18%' }}
+              style={{ objectPosition: conf.pos }}
               loading="eager"
               decoding="async"
             />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FBF7F0]/50 to-transparent" />
+
+            {/* Screenshot artwork already shows the opened invite; veil it softly while closed */}
+            {!isSwans && (
+              <div
+                className={`pointer-events-none absolute inset-0 z-[5] bg-[#FBF7F0]/30 backdrop-blur-[1.5px] transition-opacity duration-700 ${
+                  opened ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+            )}
 
             {/* Closed state: scrim + cover content */}
             <div
@@ -189,7 +213,7 @@ function WatercolorPhone({ variant }: PhoneProps) {
                     </div>
                   </div>
                   <p className="mt-2.5 font-serif text-[14px] text-[#5E4531] italic">
-                    {isSwans ? 'Taman Botani, Bandung' : 'Glasshouse Garden, Jakarta'}
+                    {conf.venue}
                   </p>
                   <div className="mt-3 flex items-center justify-center gap-2">
                     <span className="rounded-full bg-[#7E8B6C] px-3.5 py-1.5 text-[10.5px] font-semibold text-[#FBF7F0]">
@@ -226,7 +250,7 @@ export function HeroShowcase() {
       <div className="relative z-10 flex flex-col items-center">
         <span className="mb-2.5 inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.22em] text-[#8A715B] uppercase">
           <Sparkles className="h-3 w-3 text-[#C5A472]" />
-          Coba 3 Gaya Interaktif
+          Coba 3 Gaya Watercolor
         </span>
         <div
           role="tablist"
@@ -262,13 +286,9 @@ export function HeroShowcase() {
 
       {/* Interactive stage */}
       <div key={style} className="km-fade-in mt-2">
-        {style === 'minimalist' ? (
-          <HeroEnvelope />
-        ) : (
-          <div className="pt-5 pb-2">
-            <WatercolorPhone variant={style} />
-          </div>
-        )}
+        <div className="pt-5 pb-2">
+          <WatercolorPhone variant={style} />
+        </div>
       </div>
 
       {/* Caption */}

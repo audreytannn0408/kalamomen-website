@@ -6,105 +6,37 @@ const CATEGORIES = ['Semua', 'Wedding', 'Birthday', 'Custom'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 function DemoVignette({ item }: { item: PortfolioItem }) {
-  const styles: Record<
-    PortfolioItem['theme'],
-    { bg: string; accent: string; text: string; badge: string }
-  > = {
-    bloomshire: {
-      bg: 'from-[#EFF4EA] via-[#E4ECDD] to-[#D6E2CE]',
-      accent: '#5E7254',
-      text: '#263524',
-      badge: 'Watercolor Sage',
-    },
-    gazebo: {
-      bg: 'from-[#F6F3EE] via-[#ECE7F0] to-[#E2DDEA]',
-      accent: '#7D6D8C',
-      text: '#342A3D',
-      badge: 'Marble & Wisteria',
-    },
-    blush: {
-      bg: 'from-[#FDF4F6] via-[#F9E6EA] to-[#F3D8DE]',
-      accent: '#B97885',
-      text: '#4A262E',
-      badge: 'Blush Fairytale',
-    },
-    curtains: {
-      bg: 'from-[#FBF0F2] via-[#F2D5DC] to-[#E9BECA]',
-      accent: '#9E4D60',
-      text: '#471F2A',
-      badge: 'Parting Silk',
-    },
-    embossed: {
-      bg: 'from-[#F9F3EC] via-[#EFE3D4] to-[#E5D3BE]',
-      accent: '#7E2634',
-      text: '#3A1A20',
-      badge: 'Burgundy Wax Seal',
-    },
-    sweet17: {
-      bg: 'from-[#2D2129] via-[#402B38] to-[#261B23]',
-      accent: '#E2B887',
-      text: '#FAF3EB',
-      badge: 'Modern Glam',
-    },
+  const styles: Record<PortfolioItem['theme'], string> = {
+    bloomshire: 'from-[#EFF4EA] via-[#E4ECDD] to-[#D6E2CE]',
+    gazebo: 'from-[#F6F3EE] via-[#ECE7F0] to-[#E2DDEA]',
+    blush: 'from-[#FDF4F6] via-[#F9E6EA] to-[#F3D8DE]',
+    curtains: 'from-[#FBF0F2] via-[#F2D5DC] to-[#E9BECA]',
+    embossed: 'from-[#F9F3EC] via-[#EFE3D4] to-[#E5D3BE]',
+    sweet17: 'from-[#3A2B35] via-[#4A3342] to-[#2C2028]',
   };
-
-  const s = styles[item.theme];
-  const isDark = item.theme === 'sweet17';
 
   return (
     <div
-      className={`relative flex h-56 flex-col items-center justify-center overflow-hidden bg-gradient-to-br p-6 text-center ${s.bg}`}
+      className={`relative flex h-[360px] items-start justify-center overflow-hidden bg-gradient-to-br px-6 pt-7 ${
+        styles[item.theme]
+      }`}
     >
-      {/* Decorative inner frame */}
-      <div
-        className="pointer-events-none absolute inset-3 rounded-xl border"
-        style={{ borderColor: `${s.accent}40` }}
-      />
-
-      {/* Theme-specific subtle visual art */}
-      {item.theme === 'curtains' && (
-        <>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#D48B9B]/45 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#D48B9B]/45 to-transparent" />
-        </>
-      )}
-
-      {item.theme === 'embossed' && (
-        <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#E6C596]/50 bg-[#7E2634] font-serif text-xs font-semibold text-[#F7E5C8] shadow-md">
-          C&amp;D
+      {/* Phone frame showing the real opened demo */}
+      <div className="relative w-[196px] rounded-t-[30px] bg-gradient-to-b from-[#3a3a3c] to-[#151516] p-[6px] pb-0 shadow-[0_24px_40px_-18px_rgba(61,42,29,0.55)] transition duration-500 group-hover:-translate-y-1.5">
+        <div className="relative h-[330px] overflow-hidden rounded-t-[24px] bg-[#FBF7F0]">
+          <img
+            src={item.preview}
+            alt={`Tampilan undangan ${item.title} setelah dibuka — ${item.sampleName}`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top"
+          />
         </div>
-      )}
+      </div>
 
-      {item.theme === 'gazebo' && (
-        <div
-          className="pointer-events-none absolute bottom-0 h-44 w-40 rounded-t-full border-x border-t opacity-40"
-          style={{ borderColor: s.accent }}
-        />
-      )}
-
-      <span
-        className="relative z-10 rounded-full px-3 py-0.5 text-[10px] font-semibold tracking-[0.16em] uppercase"
-        style={{
-          backgroundColor: isDark ? 'rgba(226,184,135,0.16)' : 'rgba(255,255,255,0.72)',
-          color: s.accent,
-        }}
-      >
-        {s.badge}
+      <span className="absolute top-4 left-4 rounded-full bg-[#FBF7F0]/90 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#7B5D43] uppercase shadow-xs">
+        Tampilan Terbuka
       </span>
-
-      <p
-        className="relative z-10 mt-3 font-serif text-3xl font-medium tracking-wide"
-        style={{ color: s.text }}
-      >
-        {item.sampleName}
-      </p>
-
-      <p
-        className="relative z-10 mt-1 text-[11px] tracking-[0.18em] uppercase opacity-75"
-        style={{ color: s.text }}
-      >
-        Interactive Demo
-      </p>
     </div>
   );
 }
