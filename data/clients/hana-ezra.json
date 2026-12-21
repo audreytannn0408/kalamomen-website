@@ -1,0 +1,136 @@
+{
+  "slug": "hana-ezra",
+  "themeId": "seoul-ink-sketch",
+  "lang": "en",
+  "eventType": "wedding",
+  "couple": {
+    "displayNames": "Hana & Ezra",
+    "monogram": "H & E",
+    "subtitle": "We Are Getting Married",
+    "quote": "In every quiet morning and every crowded room, you have always felt like home.",
+    "quoteAuthor": "Hana & Ezra",
+    "bride": {
+      "shortName": "Hana",
+      "fullName": "Hana Suryadi",
+      "parentsLine": "Daughter of Mr. Budi Suryadi & Mrs. Linda Halim",
+      "instagram": "@hanasuryadi"
+    },
+    "groom": {
+      "shortName": "Ezra",
+      "fullName": "Ezra Gunawan",
+      "parentsLine": "Son of Mr. David Gunawan & Mrs. Grace Tan",
+      "instagram": "@ezragunawan"
+    }
+  },
+  "event": {
+    "dateISO": "2027-08-21T11:00:00+07:00",
+    "endDateISO": "2027-08-21T21:00:00+07:00",
+    "dateDisplay": "Saturday, 21 August 2027",
+    "city": "Jakarta",
+    "ceremony": {
+      "title": "Holy Matrimony",
+      "dateDisplay": "Saturday, 21 August 2027",
+      "timeDisplay": "11:00 AM – 12:30 PM WIB",
+      "venueName": "The Glass Chapel, Langham Jakarta",
+      "address": "District 8, SCBD Lot 28, Jl. Jend. Sudirman, Jakarta Selatan",
+      "mapsUrl": "https://maps.google.com/?q=The+Langham+Jakarta"
+    },
+    "reception": {
+      "title": "Intimate Dinner Reception",
+      "dateDisplay": "Saturday, 21 August 2027",
+      "timeDisplay": "06:30 PM – 09:30 PM WIB",
+      "venueName": "Atelier Ballroom, Park Hyatt Jakarta",
+      "address": "Jl. Kebon Sirih No. 17-19, Menteng, Jakarta Pusat",
+      "mapsUrl": "https://maps.google.com/?q=Park+Hyatt+Jakarta"
+    }
+  },
+  "loveStory": [
+    {
+      "year": "2022",
+      "title": "A Rainy Gallery Opening",
+      "story": "We reached for the same umbrella outside a small exhibition in Kemang and ended up sharing dinner two blocks away."
+    },
+    {
+      "year": "2024",
+      "title": "Autumn in Seoul",
+      "story": "Walking through Bukchon under golden ginkgo trees, we realized our favorite trips were simply anywhere together."
+    },
+    {
+      "year": "2026",
+      "title": "The Quiet Yes",
+      "story": "Over morning coffee by a sunlit window, Ezra asked the simplest question — and Hana said yes before he even finished."
+    }
+  ],
+  "dressCode": {
+    "note": "We kindly invite our guests to dress in soft neutrals, warm cream, stone, or muted charcoal.",
+    "palette": [
+      {
+        "name": "Warm Ivory",
+        "hex": "#F6F1E8"
+      },
+      {
+        "name": "Oat Linen",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Soft Taupe",
+        "hex": "#A89B8C"
+      },
+      {
+        "name": "Ink Charcoal",
+        "hex": "#3A3733"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/templates/korean/seoul-ink-sketch.webp",
+      "caption": "Seoul Ink Sketch — Hana & Ezra"
+    },
+    {
+      "src": "/templates/korean/sunlit-seoul-studio.webp",
+      "caption": "Morning light portrait"
+    },
+    {
+      "src": "/templates/korean/seoul-silk-ribbon.webp",
+      "caption": "Silk ribbon & quiet details"
+    },
+    {
+      "src": "/templates/korean/stacked-date-minimal.webp",
+      "caption": "Save the date — 21.08.27"
+    }
+  ],
+  "gifts": {
+    "enabled": true,
+    "intro": "Your presence and prayers are the greatest gift we could ask for. Should you wish to bless us with a wedding gift, you may send it via:",
+    "accounts": [
+      {
+        "bank": "BCA",
+        "accountNumber": "6042198330",
+        "accountHolder": "Hana Suryadi"
+      },
+      {
+        "bank": "OCBC Indonesia",
+        "accountNumber": "028810445192",
+        "accountHolder": "Ezra Gunawan"
+      }
+    ],
+    "shippingAddress": "Jl. Senopati Dalam No. 9, Kebayoran Baru, Jakarta Selatan 12190 (Attn. Hana Suryadi)"
+  },
+  "rsvp": {
+    "enabled": true,
+    "deadlineDisplay": "7 August 2027",
+    "maxGuests": 3,
+    "webhookUrl": "",
+    "initialWishes": [
+      {
+        "id": "he-1",
+        "name": "Bapak Rama & Ibu Maya",
+        "attendance": "hadir",
+        "guests": 2,
+        "message": "Wishing you both a lifetime of love, calm mornings, and endless joy together!",
+        "createdAt": "2026-12-20T14:00:00+07:00"
+      }
+    ]
+  }
+}

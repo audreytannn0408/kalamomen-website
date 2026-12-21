@@ -1,0 +1,144 @@
+{
+  "slug": "clara-daniel",
+  "themeId": "manor-garden",
+  "lang": "id",
+  "eventType": "wedding",
+  "couple": {
+    "displayNames": "Clara & Daniel",
+    "monogram": "C & D",
+    "subtitle": "The Wedding Celebration",
+    "quote": "Di antara jutaan langkah di dunia, terima kasih telah memilih berjalan bersama di satu cerita yang sama.",
+    "quoteAuthor": "Clara & Daniel",
+    "bride": {
+      "shortName": "Clara",
+      "fullName": "Clara Wijaya, S.Ds.",
+      "parentsLine": "Putri pertama dari Bpk. Hendra Wijaya & Ibu Ratna Kusuma",
+      "instagram": "@clarawijaya"
+    },
+    "groom": {
+      "shortName": "Daniel",
+      "fullName": "Daniel Pratama, S.T.",
+      "parentsLine": "Putra kedua dari Bpk. Santoso Pratama & Ibu Melisa Hartono",
+      "instagram": "@danielpratama"
+    }
+  },
+  "event": {
+    "dateISO": "2027-06-12T10:00:00+07:00",
+    "endDateISO": "2027-06-12T21:00:00+07:00",
+    "dateDisplay": "Sabtu, 12 Juni 2027",
+    "city": "Jakarta Selatan",
+    "ceremony": {
+      "title": "Pemberkatan Nikah",
+      "dateDisplay": "Sabtu, 12 Juni 2027",
+      "timeDisplay": "10.00 – 12.00 WIB",
+      "venueName": "Glass House Conservatory, Plataran Menteng",
+      "address": "Jl. HOS. Cokroaminoto No. 42, Menteng, Jakarta Pusat",
+      "mapsUrl": "https://maps.google.com/?q=Plataran+Menteng+Jakarta"
+    },
+    "reception": {
+      "title": "Resepsi & Garden Dinner",
+      "dateDisplay": "Sabtu, 12 Juni 2027",
+      "timeDisplay": "18.00 – 21.00 WIB",
+      "venueName": "The Manor Garden, Dharmawangsa Jakarta",
+      "address": "Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan",
+      "mapsUrl": "https://maps.google.com/?q=The+Dharmawangsa+Jakarta"
+    }
+  },
+  "loveStory": [
+    {
+      "year": "2021",
+      "title": "Pertemuan Pertama di Senopati",
+      "story": "Berawal dari obrolan ringan soal kopi dan buku desain di sebuah kedai sudut Jakarta Selatan yang tanpa sadar berlangsung sampai malam."
+    },
+    {
+      "year": "2023",
+      "title": "Langkah Pertama Bersama",
+      "story": "Setelah dua tahun saling menemani melewati berbagai musim hidup, kami sepakat menjadikan satu sama lain tempat pulang."
+    },
+    {
+      "year": "2026",
+      "title": "Lamaran di Kebun Raya",
+      "story": "Di bawah cahaya sore yang hangat dan ditemani keluarga terdekat, sebuah pertanyaan sederhana dijawab dengan senyum paling pasti."
+    }
+  ],
+  "dressCode": {
+    "note": "Kami sangat senang bila Bapak/Ibu/Saudara/i berkenan mengenakan busana bernuansa garden pastel atau earth tone lembut.",
+    "palette": [
+      {
+        "name": "Ivory Cream",
+        "hex": "#F5EFE6"
+      },
+      {
+        "name": "Dusty Rose",
+        "hex": "#C88E99"
+      },
+      {
+        "name": "Sage Leaf",
+        "hex": "#9EB293"
+      },
+      {
+        "name": "Warm Champagne",
+        "hex": "#DFC7A7"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/images/08-manor-garden.jpg",
+      "caption": "Manor Garden — Clara & Daniel"
+    },
+    {
+      "src": "/images/03-enchanted-garden.jpg",
+      "caption": "Afternoon light in the garden"
+    },
+    {
+      "src": "/images/06-blush-petal.jpg",
+      "caption": "Blush peonies & handwritten vows"
+    },
+    {
+      "src": "/images/02-watercolor-swans.jpg",
+      "caption": "A quiet promise by the water"
+    }
+  ],
+  "gifts": {
+    "enabled": true,
+    "intro": "Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Namun bila berkenan memberikan tanda kasih, dapat disalurkan melalui:",
+    "accounts": [
+      {
+        "bank": "BCA",
+        "accountNumber": "5271048821",
+        "accountHolder": "Clara Wijaya"
+      },
+      {
+        "bank": "Bank Mandiri",
+        "accountNumber": "1240098723415",
+        "accountHolder": "Daniel Pratama"
+      }
+    ],
+    "shippingAddress": "Jl. Kemang Timur Raya No. 18B, Jakarta Selatan 12730 (a.n. Clara Wijaya)"
+  },
+  "rsvp": {
+    "enabled": true,
+    "deadlineDisplay": "30 Mei 2027",
+    "maxGuests": 4,
+    "webhookUrl": "",
+    "initialWishes": [
+      {
+        "id": "w-1",
+        "name": "Ibu Sinta & Keluarga",
+        "attendance": "hadir",
+        "guests": 2,
+        "message": "Selamat menempuh hidup baru Clara & Daniel! Semoga rumah tangganya selalu penuh hangat, damai, dan bahagia.",
+        "createdAt": "2026-12-20T09:30:00+07:00"
+      },
+      {
+        "id": "w-2",
+        "name": "Nadia & Raka",
+        "attendance": "hadir",
+        "guests": 2,
+        "message": "Akhirnya! Nggak sabar merayakan hari spesial kalian berdua di taman. Lancar terus sampai hari H ya!",
+        "createdAt": "2026-12-21T11:15:00+07:00"
+      }
+    ]
+  }
+}

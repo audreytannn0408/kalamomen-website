@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Pinyon_Script, Plus_Jakarta_Sans } from "next/font/google";
-import { Suspense } from "react";
-import { Footer } from "@/components/footer";
-import { HashScroller } from "@/components/hash-scroller";
-import { Navbar } from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-context";
+import { SiteChrome } from "@/components/site-chrome";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -70,22 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="twitter:image" content="/images/kala-invites-logo-square.png" />
       </head>
       <body className="font-sans text-ink antialiased">
-        <div className="garden-canvas pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <div className="wash wash-blush" />
-          <div className="wash wash-sage" />
-          <div className="wash wash-sun" />
-          <div className="wash wash-mist" />
-          <div className="wash wash-rose" />
-          <div className="paper-tooth" />
-        </div>
-        <ThemeProvider>
-          <Suspense fallback={null}>
-            <HashScroller />
-          </Suspense>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </ThemeProvider>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
