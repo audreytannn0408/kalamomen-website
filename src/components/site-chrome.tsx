@@ -18,12 +18,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div className="garden-canvas pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="wash wash-blush" />
-        <div className="wash wash-sage" />
-        <div className="wash wash-sun" />
-        <div className="wash wash-mist" />
-        <div className="wash wash-rose" />
-        <div className="paper-tooth" />
+        {/* tooth off */}
       </div>
       <ThemeProvider>
         <Suspense fallback={null}>

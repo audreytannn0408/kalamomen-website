@@ -294,7 +294,11 @@ export function StudioApp({ existingClients }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDF9F4] text-[#3A2B26]">
+    <>
+    <div className="garden-canvas pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div className="paper-tooth" />
+    </div>
+    <div className="min-h-screen text-[#3A2B26]">
       {/* Minimal Studio Header */}
       <header className="sticky top-0 z-40 border-b border-[#3A2B26]/10 bg-[#FDF9F4]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
@@ -906,5 +910,6 @@ export function StudioApp({ existingClients }: Props) {
         )}
       </main>
     </div>
+    </>
   );
 }

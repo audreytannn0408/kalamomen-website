@@ -1,6 +1,5 @@
 export const TURNAROUND = "1–2 hari kerja";
 export const EXPRESS_PRICE_LABEL = "+50k";
-export const PDF_PRICE_LABEL = "< Rp 500k";
 export const REVISIONS = "Revisi minor gratis 3×";
 
 export const PRICE = {
@@ -9,8 +8,7 @@ export const PRICE = {
   domainMyId: 50_000,
   domainCom: 250_000,
   express: 50_000,
-  admin: 200_000,
-  bahasa: 75_000,
+  admin: 50_000,
 } as const;
 
 export function kPrice(amount: number) {
@@ -252,10 +250,6 @@ export const valueRows: { market: string; kala: string; emphasize?: "curated" }[
     market: "Ada watermark/iklan & batas tamu",
     kala: "Bersih tanpa watermark & Unlimited nama tamu",
   },
-  {
-    market: "Tidak ada opsi PDF",
-    kala: "Tersedia opsi Interactive PDF buat keluarga/orang tua",
-  },
 ];
 
 export const addOnCards = [
@@ -274,20 +268,8 @@ export const addOnCards = [
   {
     id: "admin",
     name: "Admin Guest List",
-    detail: "Kami bantu rapikan daftar tamu sebelum link disebar.",
+    detail: "Link undangan personal per nama tamu + template pesan WA siap kirim.",
     prices: [`+${kPrice(PRICE.admin)}`],
-  },
-  {
-    id: "bahasa",
-    name: "Extra Bahasa",
-    detail: "Undangan dwibahasa, misalnya Indonesia dan Inggris.",
-    prices: [`+${kPrice(PRICE.bahasa)}`],
-  },
-  {
-    id: "pdf",
-    name: "Interactive PDF Invite",
-    detail: "File undangan yang tetap terasa hidup, bukan PDF kaku.",
-    prices: [PDF_PRICE_LABEL],
   },
 ];
 
@@ -296,8 +278,6 @@ export const orderAddOns = [
   { id: "domain-com", name: "Custom Domain .com", priceLabel: `+${kPrice(PRICE.domainCom)}` },
   { id: "express", name: "Express 24 Jam", priceLabel: EXPRESS_PRICE_LABEL },
   { id: "admin", name: "Admin Guest List", priceLabel: `+${kPrice(PRICE.admin)}` },
-  { id: "bahasa", name: "Extra Bahasa", priceLabel: `+${kPrice(PRICE.bahasa)}` },
-  { id: "pdf", name: "Interactive PDF Invite", priceLabel: PDF_PRICE_LABEL },
 ] as const;
 
 export type OrderAddOnId = (typeof orderAddOns)[number]["id"];
@@ -366,10 +346,6 @@ export const faqs = [
   {
     q: "Warna dan ilustrasinya bisa diganti?",
     a: `Bisa. Kamu boleh ikut palet dan lukisan temanya, atau request warna dan elemen sendiri lewat Format Order. ${REVISIONS}. Kalau arah desainnya berubah besar, kita obrolin dulu biar tetap adil.`,
-  },
-  {
-    q: "Ada opsi Interactive PDF?",
-    a: `Ada. Selain undangan web, Interactive PDF Invite tersedia ${PDF_PRICE_LABEL} — untuk yang tetap mau file, dengan rasa yang lebih hidup dari PDF biasa.`,
   },
   {
     q: "Selain wedding, bisa untuk acara lain?",

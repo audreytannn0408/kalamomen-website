@@ -8,13 +8,13 @@
 
 html {
   scroll-behavior: smooth;
-  background: #fdf9f4;
+  background: #fbf7f2;
   max-width: 100%;
   overflow-x: clip;
 }
 
 body {
-  background-color: #fdf9f4;
+  background-color: transparent;
   color: #3a2b26;
   overflow-x: clip;
 }
@@ -86,48 +86,49 @@ summary::-webkit-details-marker {
 .paper-tooth {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
-  mix-blend-mode: multiply;
+  opacity: 0.14;
+
   background-image: url("/images/paper-grain.svg");
   background-size: 180px 180px;
 }
 
 .garden-band {
+  overflow: hidden;
   position: relative;
 }
 
 .tone-sage {
   background:
-    radial-gradient(ellipse 48% 80% at 0% 0%, rgba(215, 227, 205, 0.85), transparent 62%),
-    radial-gradient(ellipse 42% 70% at 100% 100%, rgba(248, 236, 212, 0.62), transparent 64%),
-    linear-gradient(180deg, rgba(234, 240, 227, 0.62), rgba(253, 249, 244, 0.12));
+    radial-gradient(ellipse 48% 80% at 0% 0%, rgba(215, 227, 205, 0.34), transparent 62%),
+    radial-gradient(ellipse 42% 70% at 100% 100%, rgba(248, 236, 212, 0.248), transparent 64%),
+    linear-gradient(180deg, rgba(234, 240, 227, 0.248), rgba(253, 249, 244, 0.048));
 }
 
 .tone-blush {
   background:
-    radial-gradient(ellipse 50% 75% at 100% 0%, rgba(244, 215, 221, 0.82), transparent 60%),
-    radial-gradient(ellipse 40% 60% at 0% 100%, rgba(215, 227, 205, 0.55), transparent 62%),
-    linear-gradient(180deg, rgba(248, 236, 212, 0.36), rgba(253, 249, 244, 0.08));
+    radial-gradient(ellipse 50% 75% at 100% 0%, rgba(244, 215, 221, 0.328), transparent 60%),
+    radial-gradient(ellipse 40% 60% at 0% 100%, rgba(215, 227, 205, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(248, 236, 212, 0.144), rgba(253, 249, 244, 0.032));
 }
 
 .tone-mist {
   background:
-    radial-gradient(ellipse 46% 70% at 0% 20%, rgba(234, 240, 227, 0.95), transparent 62%),
-    radial-gradient(ellipse 40% 60% at 100% 80%, rgba(244, 215, 221, 0.48), transparent 64%),
-    linear-gradient(180deg, rgba(234, 240, 227, 0.5), rgba(253, 249, 244, 0.14));
+    radial-gradient(ellipse 46% 70% at 0% 20%, rgba(234, 240, 227, 0.38), transparent 62%),
+    radial-gradient(ellipse 40% 60% at 100% 80%, rgba(244, 215, 221, 0.192), transparent 64%),
+    linear-gradient(180deg, rgba(234, 240, 227, 0.2), rgba(253, 249, 244, 0.056));
 }
 
 .tone-sun {
   background:
-    radial-gradient(ellipse 50% 70% at 80% 0%, rgba(248, 236, 212, 0.86), transparent 60%),
-    radial-gradient(ellipse 42% 65% at 0% 100%, rgba(244, 215, 221, 0.5), transparent 64%),
-    linear-gradient(180deg, rgba(248, 236, 212, 0.4), rgba(253, 249, 244, 0.1));
+    radial-gradient(ellipse 50% 70% at 80% 0%, rgba(248, 236, 212, 0.344), transparent 60%),
+    radial-gradient(ellipse 42% 65% at 0% 100%, rgba(244, 215, 221, 0.2), transparent 64%),
+    linear-gradient(180deg, rgba(248, 236, 212, 0.16), rgba(253, 249, 244, 0.04));
 }
 
 .tone-ivory {
   background:
-    radial-gradient(ellipse 36% 50% at 100% 0%, rgba(244, 215, 221, 0.38), transparent 62%),
-    radial-gradient(ellipse 36% 50% at 0% 100%, rgba(215, 227, 205, 0.42), transparent 64%);
+    radial-gradient(ellipse 36% 50% at 100% 0%, rgba(244, 215, 221, 0.152), transparent 62%),
+    radial-gradient(ellipse 36% 50% at 0% 100%, rgba(215, 227, 205, 0.168), transparent 64%);
 }
 
 .sprig {
@@ -150,14 +151,61 @@ summary::-webkit-details-marker {
   transform: rotate(168deg);
 }
 
+/* Fine-art watercolor paper canvas: painted washes live in the image,
+   so it stays fixed behind the whole site on every viewport. */
 .garden-canvas {
-  background:
-    radial-gradient(ellipse 62% 48% at 0% 0%, rgba(244, 215, 221, 0.72), transparent 58%),
-    radial-gradient(ellipse 58% 46% at 100% 0%, rgba(215, 227, 205, 0.78), transparent 56%),
-    radial-gradient(ellipse 46% 36% at 72% 38%, rgba(248, 236, 212, 0.55), transparent 60%),
-    radial-gradient(ellipse 54% 42% at 0% 72%, rgba(234, 240, 227, 0.8), transparent 58%),
-    radial-gradient(ellipse 48% 36% at 100% 88%, rgba(244, 215, 221, 0.5), transparent 60%),
-    #fdf9f4;
+  background-color: #fbf7f2;
+  background-image: url("/images/bg-watercolor-canvas.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Portrait phones: use the vertical wash so the blooms stay on the sides
+   instead of being cropped away by a landscape cover. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .garden-canvas {
+    background-image: url("/images/bg-watercolor-wash-alt.webp");
+    background-position: center top;
+  }
+}
+
+/* Client invite pages (/u/[slug]): soft edge wash that multiplies over each
+   theme's own background colour, so the palette stays intact. */
+.invite-paper {
+  position: relative;
+  isolation: isolate;
+}
+
+.invite-paper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/images/bg-watercolor-canvas.webp");
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0.55;
+}
+
+.invite-paper::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+
+  background-image: url("/images/paper-grain.svg");
+  background-size: 180px 180px;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .invite-paper::before {
+    background-image: url("/images/bg-watercolor-wash-alt.webp");
+  }
 }
 
 .garden-hero {
@@ -185,8 +233,8 @@ summary::-webkit-details-marker {
   inset: 0;
   background: radial-gradient(
     ellipse 56% 72% at 24% 48%,
-    rgba(253, 249, 244, 0.9) 0%,
-    rgba(253, 249, 244, 0.55) 48%,
+    rgba(253, 249, 244, 0.5) 0%,
+    rgba(253, 249, 244, 0.28) 48%,
     transparent 76%
   );
 }
@@ -206,8 +254,8 @@ summary::-webkit-details-marker {
   .garden-hero-veil {
     background: radial-gradient(
       ellipse 120% 52% at 50% 18%,
-      rgba(253, 249, 244, 0.92) 0%,
-      rgba(253, 249, 244, 0.62) 52%,
+      rgba(253, 249, 244, 0.55) 0%,
+      rgba(253, 249, 244, 0.3) 52%,
       transparent 78%
     );
   }
@@ -328,4 +376,76 @@ summary::-webkit-details-marker {
   .wash-in {
     animation: none;
   }
+}
+
+/* Hand-painted watercolor motifs ("lukisan") blended onto the paper with multiply,
+   so their pure-white background disappears and no box edges show. */
+.wc-motif {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+
+  transform-origin: 50% 90%;
+  --wc-flip: 1;
+}
+.wc-motif.wc-flip { --wc-flip: -1; }
+
+@keyframes floatSway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.6deg) scaleX(var(--wc-flip, 1)); }
+  50% { transform: translate3d(3px, -9px, 0) rotate(1.8deg) scaleX(var(--wc-flip, 1)); }
+}
+@keyframes floatDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1.2deg) scaleX(var(--wc-flip, 1)); }
+  33% { transform: translate3d(-5px, -7px, 0) rotate(-1.4deg) scaleX(var(--wc-flip, 1)); }
+  66% { transform: translate3d(4px, -3px, 0) rotate(0.6deg) scaleX(var(--wc-flip, 1)); }
+}
+@keyframes gentleBloom {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.8deg) scale(1) scaleX(var(--wc-flip, 1)); }
+  50% { transform: translate3d(2px, -6px, 0) rotate(1.2deg) scale(1.025) scaleX(var(--wc-flip, 1)); }
+}
+.wc-sway { animation: floatSway 8s ease-in-out infinite; }
+.wc-drift { animation: floatDrift 11s ease-in-out infinite; }
+.wc-bloom { animation: gentleBloom 6.5s ease-in-out infinite; }
+
+/* Hero phone: soft crossfade between cover artworks */
+.hero-cover-fade { transition: opacity 1100ms ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-sway,
+  .wc-drift,
+  .wc-bloom {
+    animation: none;
+    transform: scaleX(var(--wc-flip, 1));
+  }
+  .hero-cover-fade { transition: none; }
+}
+
+/* Hero vignette placement: tucked into the edges, clear of headline, stats and phone caption */
+.hero-motif-roses { left: -2.6rem; top: -3.2rem; width: 8.5rem; opacity: 0.5; }
+.hero-motif-fountain { display: block; left: -3.6rem; bottom: -1rem; width: 6rem; opacity: 0.8; }
+.hero-motif-leaves { right: -3.5rem; top: 40%; width: 6.5rem; opacity: 0.5; }
+@media (min-width: 640px) {
+  .hero-motif-fountain { display: block; left: -3rem; bottom: 0.5rem; width: 10rem; opacity: 0.85; }
+}
+@media (min-width: 1024px) {
+  .hero-motif-roses { left: -3rem; top: -3rem; width: 14rem; opacity: 0.7; }
+  .hero-motif-fountain { left: -4.5rem; bottom: -0.5rem; width: 10rem; opacity: 0.9; }
+  .hero-motif-leaves { right: -2.5rem; top: 30%; width: 9rem; opacity: 0.55; }
+}
+@media (min-width: 1400px) {
+  .hero-motif-roses { left: 0.5rem; width: 15rem; }
+  .hero-motif-fountain { left: -2rem; width: 15rem; }
+  .hero-motif-leaves { right: 0.5rem; }
+}
+
+/* Margin sprigs in lower sections */
+.margin-motif-left { left: -3.5rem; bottom: 1.5rem; width: 8rem; opacity: 0.6; }
+.margin-motif-right { right: -3.5rem; top: 2rem; width: 8rem; opacity: 0.6; }
+@media (min-width: 1024px) {
+  .margin-motif-left { left: -2rem; bottom: 2rem; width: 11rem; opacity: 0.7; }
+  .margin-motif-right { right: -2rem; top: 2.5rem; width: 11rem; opacity: 0.7; }
+}
+@media (min-width: 1400px) {
+  .margin-motif-left { left: 0.5rem; }
+  .margin-motif-right { right: 0.5rem; }
 }

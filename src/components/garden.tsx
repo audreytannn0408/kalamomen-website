@@ -1,3 +1,4 @@
+import { Motif } from "@/components/watercolor-motifs";
 import type { ReactNode } from "react";
 
 export function Sprig({ className = "" }: { className?: string }) {
@@ -70,6 +71,16 @@ export function GardenBand({
   return (
     <section id={id} data-testid={testId} className={`garden-band tone-${tone} ${className}`}>
       <Sprig className="sprig-tr" />
+      {tone === "blush" || tone === "sun" ? (
+        <Motif kind="roses" motion="bloom" delay={-3} className="margin-motif-left" />
+      ) : (
+        <Motif kind="leaves" motion="drift" delay={-4} className="margin-motif-left" />
+      )}
+      {tone === "sage" || tone === "mist" ? (
+        <Motif kind="roses" motion="sway" delay={-1.5} flip className="margin-motif-right" />
+      ) : (
+        <Motif kind="leaves" motion="sway" delay={-6} flip className="margin-motif-right" />
+      )}
       <Sprig className="sprig-bl" />
       <div className="relative z-[1]">{children}</div>
     </section>

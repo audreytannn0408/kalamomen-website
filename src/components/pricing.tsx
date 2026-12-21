@@ -2,7 +2,6 @@ import Link from "next/link";
 import { GardenBand } from "@/components/garden";
 import {
   EXPRESS_PRICE_LABEL,
-  PDF_PRICE_LABEL,
   TURNAROUND,
   addOnCards,
   allInPackage,
@@ -30,9 +29,9 @@ export function Pricing() {
       <div className="mt-10">
         <h3 className="font-display text-3xl text-ink">Add-on, kalau kamu butuh</h3>
         <p className="mt-2 max-w-2xl text-sm text-ink/70">
-          Express 24 Jam {EXPRESS_PRICE_LABEL}. Interactive PDF tetap {PDF_PRICE_LABEL}.
+          Express 24 Jam {EXPRESS_PRICE_LABEL}. Admin Guest List +50k buat link personal per nama tamu.
         </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {addOnCards.map((addOn) => (
             <article
               key={addOn.id}

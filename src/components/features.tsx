@@ -15,7 +15,7 @@ export function Features() {
         <p className="font-script text-4xl text-rose">yang paling disayang</p>
         <h2 className="font-display text-4xl leading-tight text-ink sm:text-5xl">Kenapa Kala Invites?</h2>
         <p className="mt-3 text-sm leading-relaxed text-ink/70 sm:text-base">
-          Yang paling sering dicari calon pengantin — sudah termasuk di paket All-In Rp 199k. Interactive PDF tetap opsional, {"< 500k"}.
+          Yang paling sering dicari calon pengantin — sudah termasuk di paket All-In Rp 199k.
         </p>
       </div>
 
@@ -114,18 +114,6 @@ export function Features() {
           </div>
         </article>
 
-        <article className="flex flex-col gap-4 rounded-[28px] border border-[#7E9474]/30 bg-[#243128] px-5 py-6 text-paper shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:col-span-6">
-          <div>
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-butter">Tersedia juga</p>
-            <h3 className="mt-1 font-display text-3xl sm:text-4xl">Interactive PDF Invite</h3>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/75">
-              Untuk yang butuh filenya, bukan cuma link web. Tetap terasa interaktif, harganya {"< 500k"}.
-            </p>
-          </div>
-          <a href="#harga" className="inline-flex min-h-11 items-center justify-center rounded-full bg-butter px-6 text-sm font-semibold text-ink">
-            Lihat di pricelist
-          </a>
-        </article>
       </div>
       </div>
     </GardenBand>

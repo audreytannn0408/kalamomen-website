@@ -247,7 +247,7 @@ export function ClientInvite({ config, theme }: Props) {
 
   return (
     <div
-      className="min-h-screen transition-colors"
+      className={`min-h-screen transition-colors ${theme.isDark ? "" : "invite-paper"}`}
       style={{ backgroundColor: theme.bg, color: theme.ink }}
     >
       {/* HERO — Direct open illustrated invitation, ZERO closed envelope */}
