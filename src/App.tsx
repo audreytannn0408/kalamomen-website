@@ -31,7 +31,7 @@ const NAV_LINKS = [
 ];
 
 export default function App() {
-  const [selectedTierId, setSelectedTierId] = useState<TierOption['id']>('storybook');
+  const [selectedTierId, setSelectedTierId] = useState<TierOption['id']>('watercolor');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -180,7 +180,7 @@ export default function App() {
             <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-[#E5D7C3] pt-6">
               <div>
                 <p className="font-serif text-2xl font-semibold text-[#3D2A1D]">1–2 Hari</p>
-                <p className="mt-0.5 text-[11px] text-[#7B6756]">Signature siap tayang</p>
+                <p className="mt-0.5 text-[11px] text-[#7B6756]">Minimalist siap tayang</p>
               </div>
               <div>
                 <p className="font-serif text-2xl font-semibold text-[#3D2A1D]">Open to All</p>
@@ -253,20 +253,41 @@ export default function App() {
                   {tier.description}
                 </p>
 
+                <div
+                  className={`mt-4 rounded-2xl border p-3.5 ${
+                    tier.highlighted
+                      ? 'border-[#C5A472]/40 bg-[#C5A472]/10'
+                      : 'border-[#E5D7C3] bg-[#F4ECE1]/70'
+                  }`}
+                >
+                  <p
+                    className={`text-[10px] font-semibold tracking-[0.16em] uppercase ${
+                      tier.highlighted ? 'text-[#D4B788]' : 'text-[#7D8E70]'
+                    }`}
+                  >
+                    {tier.styleLabel}
+                  </p>
+                  <p
+                    className={`mt-1 text-xs leading-relaxed ${
+                      tier.highlighted ? 'text-[#F2E9DD]' : 'text-[#4E3929]'
+                    }`}
+                  >
+                    {tier.styleDetail}
+                  </p>
+                </div>
+
                 <div className="mt-6 border-y border-current/15 py-5">
-                  {tier.normalMin && tier.normalMax && (
+                  {tier.normalPrice && (
                     <p
-                      className={`text-xs line-through ${
+                      className={`text-xs ${
                         tier.highlighted ? 'text-[#B9A48D]' : 'text-[#9A8573]'
                       }`}
                     >
-                      Normal {formatIDR(tier.normalMin)} – {formatIDR(tier.normalMax)}
+                      {tier.badge} · Normal <span className="line-through">{formatIDR(tier.normalPrice)}</span>
                     </p>
                   )}
                   <p className="mt-1 font-serif text-3xl font-semibold">
-                    {formatIDR(tier.priceMin)}{' '}
-                    <span className="text-base font-normal opacity-70">–</span>{' '}
-                    {formatIDR(tier.priceMax)}
+                    {formatIDR(tier.price)}
                   </p>
                   <p
                     className={`mt-1.5 text-xs ${
@@ -374,7 +395,7 @@ export default function App() {
           <div className="mt-10 grid gap-4 rounded-3xl border border-[#DFCBB0] bg-[#FDFBF7] p-6 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl bg-[#FBF7F0] p-4">
               <p className="text-[11px] font-semibold tracking-wider text-[#8A715B] uppercase">
-                Interactive Signature
+                Minimalist / Plain
               </p>
               <p className="mt-1 font-serif text-2xl font-semibold text-[#3D2A1D]">
                 1–2 Hari Kerja
@@ -382,7 +403,7 @@ export default function App() {
             </div>
             <div className="rounded-2xl bg-[#FBF7F0] p-4">
               <p className="text-[11px] font-semibold tracking-wider text-[#8A715B] uppercase">
-                Storybook Illustrated
+                Watercolor / Storybook
               </p>
               <p className="mt-1 font-serif text-2xl font-semibold text-[#3D2A1D]">
                 3–5 Hari Kerja
@@ -390,7 +411,7 @@ export default function App() {
             </div>
             <div className="rounded-2xl bg-[#FBF7F0] p-4">
               <p className="text-[11px] font-semibold tracking-wider text-[#8A715B] uppercase">
-                Full Bespoke
+                Full Custom Exclusive
               </p>
               <p className="mt-1 font-serif text-2xl font-semibold text-[#3D2A1D]">
                 5–7 Hari Kerja

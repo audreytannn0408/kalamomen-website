@@ -45,17 +45,16 @@ export function Customizer({ selectedTierId, onSelectTierId }: CustomizerProps) 
 
   const addOnItems = ADD_ON_OPTIONS.filter((a) => selectedAddOns.includes(a.id));
   const addOnsTotal = addOnItems.reduce((sum, item) => sum + item.price, 0);
-  const totalMin = selectedTier.priceMin + addOnsTotal;
-  const totalMax = selectedTier.priceMax + addOnsTotal;
+  const totalPrice = selectedTier.price + addOnsTotal;
 
   const briefText = [
     'Halo Kala Momen! Aku tertarik bikin undangan digital interaktif dengan brief ini:',
     `• Jenis Acara: ${selectedEvent.label}`,
     `• Warna & Vibe: ${selectedVibe.name} (${selectedVibe.tagline})`,
     `• Gaya Visual: ${selectedStyle.label} (${selectedStyle.subtitle})`,
-    `• Paket: ${selectedTier.name} (${formatIDR(selectedTier.priceMin)} – ${formatIDR(selectedTier.priceMax)})`,
+    `• Paket: ${selectedTier.name} (${formatIDR(selectedTier.price)})`,
     `• Add-Ons: ${addOnItems.length > 0 ? addOnItems.map((a) => `${a.label} (+${formatIDR(a.price)})`).join(', ') : 'Tidak ada'}`,
-    `• Estimasi Total: ${formatIDR(totalMin)} – ${formatIDR(totalMax)}`,
+    `• Total Harga: ${formatIDR(totalPrice)}`,
     '',
     'Boleh info ketersediaan slot & langkah selanjutnya ya? Terima kasih!',
   ].join('\n');
@@ -250,16 +249,17 @@ export function Customizer({ selectedTierId, onSelectTierId }: CustomizerProps) 
                         </div>
                         <p className="mt-0.5 text-xs text-[#7B6756]">
                           Estimasi {tier.timeline} • {tier.revisions} • {tier.activePeriod}
+                          <span className="mt-1 block">{tier.styleDetail}</span>
                         </p>
                       </div>
                       <div className="text-left sm:text-right">
-                        {tier.normalMin && tier.normalMax && (
-                          <p className="text-[11px] text-[#9A8573] line-through">
-                            {formatIDR(tier.normalMin)} – {formatIDR(tier.normalMax)}
+                        {tier.normalPrice && (
+                          <p className="text-[11px] text-[#9A8573]">
+                            Normal <span className="line-through">{formatIDR(tier.normalPrice)}</span>
                           </p>
                         )}
                         <p className="text-sm font-bold text-[#3D2A1D]">
-                          {formatIDR(tier.priceMin)} – {formatIDR(tier.priceMax)}
+                          {formatIDR(tier.price)}
                         </p>
                       </div>
                     </button>
@@ -444,11 +444,10 @@ export function Customizer({ selectedTierId, onSelectTierId }: CustomizerProps) 
                 </div>
                 <div className="mt-3 border-t border-[#E5D7C3] pt-3">
                   <p className="text-[11px] font-medium tracking-wider text-[#7B6756] uppercase">
-                    Estimasi Investasi
+                    Total Harga
                   </p>
                   <p className="mt-0.5 font-serif text-3xl font-semibold text-[#3D2A1D]">
-                    {formatIDR(totalMin)} <span className="text-lg font-normal text-[#8A715B]">–</span>{' '}
-                    {formatIDR(totalMax)}
+                    {formatIDR(totalPrice)}
                   </p>
                   <p className="mt-1 text-[11px] text-[#7D8E70]">
                     ✓ Termasuk Self-Service Client Google Sheet (auto-link ?to= &amp; rekap RSVP)

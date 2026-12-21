@@ -210,7 +210,7 @@ export function Portfolio() {
             </article>
           ))}
 
-          {/* Show Custom Bespoke Card when filter is Custom or Semua */}
+          {/* Show Custom Event Card when filter is Custom or Semua */}
           {(filter === 'Custom' || filter === 'Semua') && (
             <article className="flex flex-col justify-between overflow-hidden rounded-3xl border border-dashed border-[#C5A472] bg-gradient-to-br from-[#FBF7F0] to-[#F4ECE1] p-7">
               <div>

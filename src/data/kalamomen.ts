@@ -30,13 +30,13 @@ export interface VisualStyleOption {
 }
 
 export interface TierOption {
-  id: 'signature' | 'storybook' | 'bespoke';
+  id: 'minimalist' | 'watercolor' | 'exclusive';
   name: string;
   badge?: string;
-  priceMin: number;
-  priceMax: number;
-  normalMin?: number;
-  normalMax?: number;
+  price: number;
+  normalPrice?: number;
+  styleLabel: string;
+  styleDetail: string;
   timeline: string;
   revisions: string;
   activePeriod: string;
@@ -122,7 +122,7 @@ export const EVENT_OPTIONS: EventOption[] = [
     shortLabel: 'Custom Event',
     previewEyebrow: 'PRIVATE INVITATION & RSVP',
     previewTitle: 'Lumina Gala',
-    previewSubtitle: 'Bespoke interactive microsite untuk private dinner, brand launch, atau intimate gathering.',
+    previewSubtitle: 'Interactive microsite khusus untuk private dinner, brand launch, atau intimate gathering.',
     previewDate: 'Jumat, 13 November 2026 • 19.30 WIB',
     previewVenue: 'The Langham Ballroom, Jakarta',
   },
@@ -214,61 +214,63 @@ export const VISUAL_STYLES: VisualStyleOption[] = [
 
 export const TIER_OPTIONS: TierOption[] = [
   {
-    id: 'signature',
-    name: 'Interactive Signature',
-    badge: 'Soft-Launch Promo',
-    priceMin: 199000,
-    priceMax: 249000,
-    normalMin: 299000,
-    normalMax: 350000,
+    id: 'minimalist',
+    name: 'Minimalist / Plain',
+    badge: 'Promo Soft-Launch',
+    price: 199000,
+    normalPrice: 299000,
     timeline: '1–2 hari kerja',
     revisions: '2× revisi minor',
     activePeriod: 'Masa aktif 6 bulan',
-    description: 'Pilihan elegan & cepat dari kurasi desain interaktif Kala Momen, langsung personal dengan nama tamu dan musik pilihan.',
+    styleLabel: 'Gaya Visual: Plain / Minimalist',
+    styleDetail: 'Desain clean & elegan atau pakai foto sendiri — amplop emboss dengan wax seal.',
+    description: 'Untuk yang suka tampilan bersih, elegan, dan timeless: gaya minimalist/plain atau foto sendiri, dibuka lewat amplop emboss dengan wax seal.',
     features: [
-      'Amplop interaktif / animasi pembuka mewah',
+      'Amplop emboss interaktif dengan wax seal',
+      'Gaya clean/elegan atau foto sendiri (Prewed / Portrait)',
       'Kustomisasi warna, font & musik latar',
       'Countdown, Google Maps, RSVP & Ucapan real-time',
-      'Amplop digital / Wedding Gift section',
       'Self-Service Client Google Sheet (auto-link ?to= + rekap RSVP)',
       'Gratis 2× revisi minor • Masa aktif 6 bulan',
     ],
   },
   {
-    id: 'storybook',
-    name: 'Storybook Custom Illustrated',
-    badge: 'Most Loved',
-    priceMin: 499000,
-    priceMax: 750000,
+    id: 'watercolor',
+    name: 'Watercolor / Storybook',
+    badge: 'Most Popular',
+    price: 499000,
     timeline: '3–5 hari kerja',
     revisions: '3× revisi minor',
     activePeriod: 'Masa aktif 12 bulan',
-    description: 'Undangan bercerita dengan ilustrasi watercolor/storybook khusus (venue, floral, atau pasangan) dan interaksi lebih kaya.',
+    styleLabel: 'Gaya Visual: Ilustrasi Watercolor / Storybook',
+    styleDetail: 'Ilustrasi watercolor custom (gazebo, angsa, kastil, floral) atau mix ilustrasi + foto.',
+    description: 'Undangan bercerita dengan ilustrasi watercolor custom — gazebo, angsa, kastil, atau floral — atau mix ilustrasi dengan fotomu.',
     features: [
-      'Semua fitur Interactive Signature',
-      'Custom watercolor / storybook artwork eksklusif',
+      'Semua fitur Minimalist / Plain',
+      'Ilustrasi watercolor custom (gazebo, angsa, kastil, floral)',
+      'Bisa mix ilustrasi + foto sendiri',
       'Love story timeline & galeri editorial interaktif',
-      'Dress code visual guide & itinerary acara lengkap',
       'Self-Service Client Google Sheet + template chat WA siap kirim',
       'Gratis 3× revisi minor • Masa aktif 12 bulan',
     ],
     highlighted: true,
   },
   {
-    id: 'bespoke',
-    name: 'Full Bespoke + Custom Domain',
-    badge: 'Atelier Exclusive',
-    priceMin: 950000,
-    priceMax: 1500000,
+    id: 'exclusive',
+    name: 'Full Custom Exclusive',
+    badge: 'Full Custom',
+    price: 999000,
     timeline: '5–7 hari kerja',
     revisions: '3× revisi + sesi review',
     activePeriod: 'Masa aktif 12 bulan',
-    description: 'Dirancang 100% dari nol mengikuti moodboard acaramu, lengkap dengan custom domain pribadi dan pengalaman mikro-website eksklusif.',
+    styleLabel: 'Gaya Visual: 100% Dibuat Khusus dari Nol',
+    styleDetail: 'Desain, layout, dan interaksi dirancang khusus sesuai tema/venue impianmu + custom domain pribadi.',
+    description: 'Desain 100% dibuat khusus dari nol sesuai tema atau venue impianmu, lengkap dengan custom domain pribadi dan prioritas pengerjaan.',
     features: [
-      '100% bespoke layout, interaksi & micro-animations',
-      'Termasuk Custom Domain pribadi (.my.id / .com)',
+      'Desain, layout & micro-animations 100% khusus dari nol',
+      'Sesuai tema / venue impianmu',
+      'Termasuk custom domain pribadi',
       'Multi-event / multi-sesi (Akad, Resepsi, Afterparty)',
-      'Bilingual support (Indonesia + English) included',
       'Self-Service Client Google Sheet + prioritas support',
       'Masa aktif 12 bulan (bisa diperpanjang)',
     ],
@@ -409,11 +411,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Bagaimana ketentuan revisi desain?',
-    a: 'Revisi minor (perubahan teks, tanggal, jam, lokasi, susunan acara, atau ganti foto) GRATIS sesuai kuota paket: 2× untuk Interactive Signature dan 3× untuk Storybook / Full Bespoke. Perubahan tema, palet, atau konsep ilustrasi secara total setelah preview jadi akan dihitung sebagai add-on.',
+    a: 'Revisi minor (perubahan teks, tanggal, jam, lokasi, susunan acara, atau ganti foto) GRATIS sesuai kuota paket: 2× untuk Minimalist / Plain dan 3× untuk Watercolor / Storybook serta Full Custom Exclusive. Perubahan tema, palet, atau konsep ilustrasi secara total setelah preview jadi akan dihitung sebagai add-on.',
   },
   {
     q: 'Berapa lama masa aktif link undangan digitalnya?',
-    a: 'Masa aktif link adalah 6 bulan untuk paket Interactive Signature dan 12 bulan untuk paket Storybook Custom Illustrated serta Full Bespoke. Ingin tetap menyimpan kenangannya lebih lama? Masa aktif bisa diperpanjang kapan saja.',
+    a: 'Masa aktif link adalah 6 bulan untuk paket Minimalist / Plain dan 12 bulan untuk paket Watercolor / Storybook serta Full Custom Exclusive. Ingin tetap menyimpan kenangannya lebih lama? Masa aktif bisa diperpanjang kapan saja.',
   },
   {
     q: 'Bagaimana cara kirim undangan ke banyak tamu? Apakah Kala Momen yang kelola?',
